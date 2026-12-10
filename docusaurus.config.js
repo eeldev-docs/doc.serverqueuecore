@@ -10,7 +10,11 @@ const config = {
   url: 'https://serverqueuecore.eeldev.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
   favicon: 'img/eeldev_icon.png',
   organizationName: 'eeldev-docs', // Usually your GitHub org/user name.
   projectName: 'doc.serverqueuecore', // Usually your repo name.
@@ -34,6 +38,10 @@ const config = {
           sidebarPath: require.resolve('./sidebars.js'),
         },
         blog: false,
+        gtag: {
+          trackingID: 'G-QBJTMVCFTG',
+          anonymizeIP: true,
+        },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
