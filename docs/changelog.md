@@ -76,7 +76,7 @@ ServerQueueCore is no longer in beta.
 - A session created after the map loaded gets the queue length and beacon port at once.
 - Command line `-QueueLendReservedSlots` turns on **Lend Reserved Slots**.
 - `ServerQueue.Validate` warns when GameNetDriver and BeaconNetDriver use different driver classes.
-- Compiles on Unreal Engine 5.6 and 5.7.
+- Builds on Unreal Engine 5.5 to 5.9, Win64 and Linux.
 - Tooltips for every Project Setting and Blueprint node.
 - The automation tests are no longer shipped with the plugin. See [Testing](docfiles/getting_started/testing).
 - License: the Fab End User License Agreement and the Standard License for the listing.

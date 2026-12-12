@@ -43,9 +43,11 @@ working queue in a few minutes.
 
 | Engine | Status |
 |---|---|
+| Unreal Engine 5.5 | ✅ Supported |
 | Unreal Engine 5.6 | ✅ Supported |
 | Unreal Engine 5.7 | ✅ Supported |
 | Unreal Engine 5.8 | ✅ Supported |
+| Unreal Engine 5.9 | ✅ Supported |
 
 ## Supported platforms and backends
 
