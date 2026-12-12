@@ -12,7 +12,7 @@
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/assets/css/styles.454b5c30.css">
-<script src="/assets/js/runtime~main.ce00920b.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.aa9c3df8.js" defer="defer"></script>
 <script src="/assets/js/main.e93fee4f.js" defer="defer"></script>
 </head>
 <body>
@@ -48,13 +48,16 @@ token and connects to the game with <code>?SQToken=&lt;token&gt;</code>. The ser
 priority: <strong>Regular</strong>, <strong>Supporter</strong>, <strong>VIP</strong> or <strong>Admin</strong>. The queue serves higher priorities first, and join order
 within a priority. See <a class="" href="/docfiles/features/priorities">Priorities</a>.</p>
 <p>A player&#x27;s slot goes through these states:</p>
-<table><thead><tr><th>State</th><th>Meaning</th><th>Ends when</th></tr></thead><tbody><tr><td>Reserved</td><td>A slot is held for the player, who has not logged in yet</td><td>They log in, or <strong>Reservation Timeout</strong> passes</td></tr><tr><td>In game</td><td>The player is playing</td><td>They leave</td></tr><tr><td>Grace</td><td>The player left and can come back without queueing</td><td>They return, or <strong>Reconnect Grace Period</strong> passes</td></tr></tbody></table>
+<table><thead><tr><th>State</th><th>Meaning</th><th>Ends when</th></tr></thead><tbody><tr><td>Reserved</td><td>A slot is held for the player, who has not logged in yet</td><td>They start logging in, or <strong>Reservation Timeout</strong> passes</td></tr><tr><td>Logging in</td><td>The player is connecting to the game; the slot stays theirs</td><td>They are in the game, or the login fails, the connection closes or <strong>Login Timeout</strong> passes</td></tr><tr><td>In game</td><td>The player is playing</td><td>They leave</td></tr><tr><td>Grace</td><td>The player left and can come back without queueing</td><td>They return, or <strong>Reconnect Grace Period</strong> passes</td></tr></tbody></table>
+<p>The public and reserved pools never hold more players together than <strong>Total Slots</strong>, also when the split changes at
+run time.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="map-changes-and-reconnects">Map changes and reconnects<a href="#map-changes-and-reconnects" class="hash-link" aria-label="Direct link to Map changes and reconnects" title="Direct link to Map changes and reconnects" translate="no">​</a></h2>
 <p>Map changes are handled:</p>
 <ul>
 <li class="">Players in the game return through their grace period.</li>
 <li class="">Waiting players reconnect to the queue automatically and keep their position. The server keeps it for
 <strong>Queue Reconnect Timeout</strong>, and the client keeps trying for <strong>Client Reconnect Duration</strong>.</li>
+<li class="">A waiting player who gets a slot while disconnected keeps the reservation for the rest of their reconnect window.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="versions">Versions<a href="#versions" class="hash-link" aria-label="Direct link to Versions" title="Direct link to Versions" translate="no">​</a></h2>
 <p>Clients and servers must run the same plugin version. The queue protocol (version 3 since 0.6.0) is checked when a
