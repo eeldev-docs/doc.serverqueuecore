@@ -8,6 +8,12 @@ title: Priorities and reserved slots
 Every player has a priority: **Regular**, **Supporter**, **VIP** or **Admin**. The queue serves higher priorities
 first, and join order within a priority.
 
+:::info Trusted players only
+Priorities and reserved slots only apply to players whose identity is trusted: verified by an auth provider, marked
+with **Mark Player Verified**, or every player when **Trust Player Identity** is on. Everybody else queues as
+Regular, whatever the providers say. See [Trusted identity](player-verification#trusted-identity).
+:::
+
 ## Permission providers
 
 Permission providers decide each player's priority. A player gets the highest priority any active provider returns.
@@ -51,7 +57,18 @@ expects:
 { "priority": "VIP" }
 ```
 
-**Http Timeout** (5 s) limits how long it waits.
+**Http Timeout** (5 s) limits how long it waits. The request carries the **Http Headers** from the settings, see
+[Headers and secret](player-verification#headers-and-secret).
+
+### Failed lookups
+
+A failed lookup (the web service is down, the answer is not valid JSON, the timeout passed) is not taken as Regular.
+The player keeps the last priority known for them, and the failure is not cached, so the next join asks again.
+
+The File provider keeps the last valid file when the file cannot be read or parsed (for example a missing closing
+brace), and logs the problem.
+
+A priority answer that arrives after the player left the queue is ignored: it does not reserve a slot or kick anyone.
 
 ### Direct logins
 
@@ -61,15 +78,22 @@ lookup, so it uses the cached priority, or Regular on a first visit.
 ### Changing priorities on a running server
 
 - `ServerQueue.Priority <key or id> <priority>` sets a player's priority until the next reload and reorders the queue.
-- `ServerQueue.Reload` (or **Reload Settings**) rereads the settings, recreates the providers and forgets cached and
-  admin-set priorities. Then it looks up the priority of every waiting and playing player again, so a change in the
-  priority file moves waiting players at once.
+  It takes a full key (`STEAM:7656...`) for a player who is not connected yet. A bare id that matches more than one
+  player is refused, and the matching keys are listed.
+- `ServerQueue.Reload` (or **Reload Settings**) rereads the settings from the config files, recreates the providers
+  and forgets cached and admin-set priorities. Then it looks up the priority of every waiting and playing player
+  again, so a change in the priority file moves waiting players at once.
+
+Players who are no longer connected are pruned from the priority cache.
 
 ## Reserved slots
 
 **Reserved Slots** is the part of **Total Slots** kept for higher priorities. Players with at least **Reserved Slot
 Min Priority** (Supporter by default) use reserved slots first and public slots after that. Regular players only use
 public slots.
+
+The public and reserved pools never hold more players together than **Total Slots**, also when the split changes at
+run time.
 
 With **Lend Reserved Slots** on, Regular players may also use free reserved slots. A lent slot returns to the
 reserved pool when its player leaves.

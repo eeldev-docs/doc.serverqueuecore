@@ -23,9 +23,13 @@ A player's slot goes through these states:
 
 | State | Meaning | Ends when |
 |---|---|---|
-| Reserved | A slot is held for the player, who has not logged in yet | They log in, or **Reservation Timeout** passes |
+| Reserved | A slot is held for the player, who has not logged in yet | They start logging in, or **Reservation Timeout** passes |
+| Logging in | The player is connecting to the game; the slot stays theirs | They are in the game, or the login fails, the connection closes or **Login Timeout** passes |
 | In game | The player is playing | They leave |
 | Grace | The player left and can come back without queueing | They return, or **Reconnect Grace Period** passes |
+
+The public and reserved pools never hold more players together than **Total Slots**, also when the split changes at
+run time.
 
 ## Map changes and reconnects
 
@@ -34,6 +38,7 @@ Map changes are handled:
 - Players in the game return through their grace period.
 - Waiting players reconnect to the queue automatically and keep their position. The server keeps it for
   **Queue Reconnect Timeout**, and the client keeps trying for **Client Reconnect Duration**.
+- A waiting player who gets a slot while disconnected keeps the reservation for the rest of their reconnect window.
 
 ## Versions
 

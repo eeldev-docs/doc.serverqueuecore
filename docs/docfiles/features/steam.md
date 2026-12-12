@@ -6,7 +6,8 @@ title: Steam
 # Steam
 
 **Server Queue Steam** is an add-on plugin that only lets players into the queue when Steam accepts their session
-ticket. It is built on [SteamCore PRO](https://steamcore-pro.eeldev.com) and needs ServerQueueCore 0.7.0 or later.
+ticket. It is built on [SteamCore PRO](https://steamcore-pro.eeldev.com) and needs ServerQueueCore 0.7.0 or later. The
+current version is 0.1.0.
 
 ## Setup
 
@@ -35,6 +36,9 @@ answers, the player waits at the beacon; after **Verify Timeout** they are refus
 
 Refusals are logged on the server, for example
 `STEAMCORE:7656... failed verification: Steam: no license for the game`.
+
+Players verified by Steam count as [trusted](player-verification#trusted-identity), so their priorities, reserved
+slots and priority kick apply.
 
 ## Login token
 
@@ -104,6 +108,12 @@ fallback `IpNetDriver` is used.
 
 - **Server Queue Steam Ticket Subsystem**: **Make Ticket** (hex text, cancels the previous ticket), **Cancel Ticket**.
 - `UServerQueueSteamAuthProvider` (`ServerQueueSteamAuthProvider.h`): `ParseSteamId`, `DecodeTicket`.
+
+## Testing
+
+To check your setup: start a dedicated server with the Steam auth provider and log on to Steam, then join the queue
+from a client running on Steam. The server log shows `verified` for the player; a client without Steam, or with a bad
+ticket, is refused.
 
 :::note
 Tickets carry no network identity, so any server of your game can verify them while they are valid. The client

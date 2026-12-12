@@ -4,53 +4,94 @@ title: Changelog
 
 # Changelog
 
-## Unreleased
+## ServerQueueCore 0.7.0
 
-### New
+ServerQueueCore is no longer in beta.
 
-- **Get Session Queue Address** on the Blueprint library: the queue address ("host:port") of a session search result,
-  to pass to **Join Queue** from a server browser. The server now publishes its beacon port in the online session
-  (`BEACONPORT`), which the online subsystems use to resolve it. See [Server browser](docfiles/features/server-browser).
-- A session created after the map loaded, for example from Blueprint, gets the queue length and beacon port at once
-  instead of on the next change.
-- **Get Player Priority** on the Server Queue Subsystem: the priority the queue has for a player, for example to allow
-  admin actions only for admins.
-- New join result **Removed By Admin**.
-- **Shut Down Queue** and **Is Shutting Down** on the Server Queue Beacon Host Subsystem: tell the waiting players that
-  the server is shutting down before it quits.
-- Command line `-QueueLendReservedSlots` turns on **Lend Reserved Slots**.
-- `ServerQueue.Validate` warns when GameNetDriver and BeaconNetDriver use different driver classes, for example the
-  game on Steam sockets and the queue beacon on `IpNetDriver`, which needs an open beacon port.
+### Security
 
-### Changed
+- **Player verification fails closed.** When an auth provider is set but cannot be created (a wrong class path, a
+  missing plugin) or is not available, queue joins fail verification and direct logins are refused, instead of being
+  let in unverified. See [Player verification](docfiles/features/player-verification#fails-closed).
+- **Trusted identity.** VIP, Admin and Supporter priority, reserved slots and priority kick only apply to a player
+  whose identity is trusted: verified by the auth provider, marked with **Mark Player Verified**, or every player when
+  **Trust Player Identity** is on. Everybody else queues as Regular. Setup validation reports privilege sources and
+  priority kick without verification. See [Trusted identity](docfiles/features/player-verification#trusted-identity).
+- `ServerQueue.Reload` rereads the settings from the config files and updates whether the queue beacon asks for a
+  ticket. When it turns verification on, connected queue clients that were not verified are disconnected; they
+  reconnect by themselves with a ticket before they can get a slot.
+- **Tickets stay out of the log.** The engine's beacon login line, which carries the whole login URL, is replaced by
+  one that only says whether a ticket was sent.
+- **HTTP Headers** for the HTTP providers, with a `{secret}` placeholder filled from `-QueueHttpSecret=` or an
+  environment variable, so the secret stays out of the config files. Plain `http://` URLs to other hosts are
+  reported.
 
+### Slots
+
+- A slot stays held from the start of the login until the player is in the game, and is released when the login
+  fails, the connection closes or **Login Timeout** passes.
+- The public and reserved pools never hold more players together than **Total Slots**, also when the split changes
+  at run time.
+- Priority kick keeps the kicked player's slot until they have actually left.
+- A waiting player who gets a slot while disconnected keeps the reservation for the rest of their reconnect window.
+
+### Queue
+
+- The [queue panel](docfiles/features/queue-panel) shows why the player is not queued: queue full, party disbanded,
+  removed by an admin, version mismatch, server shutting down or reservation expired. **Get Problem Text** returns the
+  same text.
+- **Get Join Result Text**, **Get Reject Reason Text** and **Get Reservation Expired Text** on the Blueprint library.
+- **Start Beacon Host** activates the queue even when **Auto Start Beacon Host** is off.
+- A priority answer that arrives after the player left the queue no longer reserves a slot or kicks anyone.
+- A client that the server rejects goes to Idle at once, before **On Rejected**.
+
+### Providers
+
+- A failed priority lookup is no longer taken as Regular: the player keeps the last known priority, and the failure
+  is not cached. C++ providers that can fail override `LookUpPriority`, see
+  [Custom providers](docfiles/cpp/custom-providers).
+- The File provider keeps the last valid file when the file cannot be read or parsed.
+- Players who are no longer connected are pruned from the priority and verification caches.
 - **Reload Settings** and `ServerQueue.Reload` look up the priority of every waiting and playing player again, so a
-  changed priority file or provider reorders the queue at once. Before, waiting players kept their old priority, and
-  admins lost theirs until they joined again.
-- A client that the server rejects goes to Idle at once, before **On Rejected**, instead of when the server closes the
-  connection a second later.
+  changed priority file or provider reorders the queue at once.
 
-### Fixed
+### Admin
 
-- The reject reason **Server Shutting Down** was never sent. **Shut Down Queue** sends it.
-
-- A player taken out of the queue with **Remove Player** was not told, and kept showing their old place in the queue.
-  They now get **On Join Refused** with **Removed By Admin**.
+- `ServerQueue.Priority` takes a full player key (`STEAM:7656...`) for a player who is not connected.
+- A bare id that matches more than one player is refused by `ServerQueue.Priority` and `ServerQueue.Remove`, which
+  list the matching keys and ask for the full key.
+- **Get Player Priority**, **Mark Player Verified**, **Clear Player Verified** and **Is Player Trusted** on the Server
+  Queue Subsystem.
+- **Remove Player** tells the removed player: they get **On Join Refused** with the new result **Removed By Admin**.
 - **Set Player Priority** with an empty player id is ignored.
+- **Shut Down Queue** and **Is Shutting Down** on the Server Queue Beacon Host Subsystem tell the waiting players
+  that the server is shutting down (**Server Shutting Down**) before it quits.
 
-- Compiles on Unreal Engine 5.6 and 5.7: the queue panel no longer uses the address box style getter added in 5.7.
+### Other
 
-## 0.7.0
+- **A new ticket for every connection.** `UServerQueueClientSubsystem::OnMakeAuthTicket()` makes a ticket each time
+  the client connects to a queue, reconnects included. It wins over **Set Auth Ticket**.
+- **Get Session Queue Address** gives the queue address of a session search result. The server publishes its beacon
+  port in the online session (`BEACONPORT`). See [Server browser](docfiles/features/server-browser).
+- A session created after the map loaded gets the queue length and beacon port at once.
+- Command line `-QueueLendReservedSlots` turns on **Lend Reserved Slots**.
+- `ServerQueue.Validate` warns when GameNetDriver and BeaconNetDriver use different driver classes.
+- Compiles on Unreal Engine 5.6 and 5.7.
+- Tooltips for every Project Setting and Blueprint node.
+- The automation tests are no longer shipped with the plugin. See [Testing](docfiles/getting_started/testing).
+- License: the Fab End User License Agreement and the Standard License for the listing.
 
-### New
+## Server Queue Steam 0.1.0
 
-- **A new ticket for every connection.** `UServerQueueClientSubsystem::OnMakeAuthTicket()` lets the game make a new
-  ticket each time the client connects to a queue, including reconnects. It wins over **Set Auth Ticket**; return an
-  empty string to fall back to it. This is for tickets that work only once, such as Steam session tickets.
-- **Server Queue Steam.** A new add-on plugin that verifies players with Steam session tickets. See
-  [Steam](docfiles/features/steam).
+First release of the [Steam](docfiles/features/steam) add-on. Needs ServerQueueCore 0.7.0 or later.
 
-## 0.6.0
+- Steam session ticket verification through SteamCore PRO, on SteamCore's or the engine's Steam online subsystem.
+- Players verified by Steam count as trusted, so their priorities and reserved slots apply.
+- **Allow Family Sharing** can refuse players who borrowed the game.
+- Tooltips for Project Settings and Blueprint nodes.
+- The automation tests are no longer shipped with the plugin.
+
+## ServerQueueCore 0.6.0
 
 ### New
 
@@ -70,7 +111,7 @@ title: Changelog
 - The queue protocol is now version 3. Clients and servers must run the same plugin version.
 - `SQ_QUEUE` and **On Queue Status Changed** count waiting players, party members included.
 
-## 0.5.0
+## ServerQueueCore 0.5.0
 
 First release: queue beacon with token-gated logins, priorities from permission providers, player verification,
 priority kick, queue panel, demo map, setup validation and server browser integration.

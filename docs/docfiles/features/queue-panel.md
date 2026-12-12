@@ -22,5 +22,21 @@ widgets, with exactly these names, and the panel drives them:
 
 **On Display Updated** fires after every update, for anything else you want to show.
 
-For a UI of your own, use **Get Client State Text** and **Format Estimated Wait** from the Blueprint library. See
-[Client Blueprint](../blueprint/client).
+## Why the player is not queued
+
+When the player is not queued, the status line says why: queue full, party disbanded, removed by an admin, version
+mismatch, server shutting down or reservation expired. **Get Problem Text** returns the same text.
+
+## Your own UI
+
+For a UI of your own, use these from the Blueprint library:
+
+| Function | Use |
+|---|---|
+| **Get Client State Text** | Text for the client state |
+| **Format Estimated Wait** | Text for the wait estimate |
+| **Get Join Result Text** | Text for the result in **On Join Refused** |
+| **Get Reject Reason Text** | Text for the reason in **On Rejected** |
+| **Get Reservation Expired Text** | Text for **On Reservation Expired** |
+
+See [Client Blueprint](../blueprint/client).

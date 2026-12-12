@@ -22,7 +22,8 @@ title: Plugin Settings
 | Reservation Timeout | 30 s | `-QueueReservationTimeout=` | How long a reserved slot waits for its player |
 | Reconnect Grace Period | 120 s | `-QueueGracePeriod=` | How long a player who left keeps their slot; 0 turns it off |
 | Queue Reconnect Timeout | 60 s | | How long a waiting player keeps their place after losing the connection |
-| Allow Direct Join | On | | Players with no reservation may log in while a slot is free for them |
+| Login Timeout | 120 s | | How long a slot stays held for a player who is logging in |
+| Allow Direct Join | On | | Players with no reservation may log in while a slot is free for them. Direct logins get priorities only with Trust Player Identity |
 | Position Update Interval | 1 s | | How often waiting players get their position |
 
 ## Priorities and verification
@@ -36,7 +37,10 @@ title: Plugin Settings
 | Priority Cache Duration | 300 s | | How long looked-up priorities are kept |
 | Auth Provider | none | `-QueueAuthProvider=<class path>` | See [Player verification](../features/player-verification) |
 | Auth Url | empty | | Used by the HTTP auth provider |
+| Trust Player Identity | Off | `-QueueTrustPlayerIdentity` | Trust every player's id for priorities, reserved slots and priority kick. See [Trusted identity](../features/player-verification#trusted-identity) |
 | Http Timeout | 5 s | | For the HTTP providers |
+| Http Headers | empty | | Sent with every HTTP provider request; `{secret}` is replaced with the secret |
+| Http Secret Environment Variable | `SERVERQUEUE_HTTP_SECRET` | `-QueueHttpSecret=<secret>` | Where the secret for `{secret}` comes from when it is not on the command line |
 | Allow Priority Kick | Off | `-QueuePriorityKick` | See [Priority kick](../features/priority-kick) |
 | Priority Kick Min Priority | Admin | | |
 | Priority Kick Message | | | Sent to the kicked player |
@@ -59,7 +63,7 @@ title: Plugin Settings
 
 | Setting | Default | Command line | Description |
 |---|---|---|---|
-| Auto Start Beacon Host | On | | Start the queue beacon when a server world begins play |
+| Auto Start Beacon Host | On | | Start the queue beacon when a server world begins play. With it off, **Start Beacon Host** starts the beacon and the queue |
 | Run On Listen Server | Off | | Also run the queue on listen servers. Dedicated servers always run it. The host's own player takes no slot |
 | Beacon Port | 15000 | `-BeaconPort=` | Port the beacon listens on, and the default port clients connect to |
 | Min Ping Interval | 0.25 s | | Faster pings from one client are ignored |

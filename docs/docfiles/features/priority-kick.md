@@ -16,4 +16,13 @@ The slot comes from:
 That player is kicked with **Priority Kick Message**. Implement `ClientWasKicked` in your player controller to show
 the message to them.
 
+The slot is handed over once the kicked player has actually left, so the server never holds more players than
+**Total Slots**.
+
+:::caution Needs a trusted identity
+Priority kick only works for players whose identity is trusted (see
+[Trusted identity](player-verification#trusted-identity)). Setup validation fails when priority kick is on without
+an auth provider, **Trust Player Identity** or another way to trust players.
+:::
+
 Priority kick is for single players. Parties wait for free slots.

@@ -38,6 +38,25 @@ public:
 };
 ```
 
+### Reporting failures
+
+A provider that can fail, for example because it calls a web service, should override `LookUpPriority` and report the
+failure. The queue then keeps the last known priority for the player and does not cache the failure, instead of
+using Regular.
+
+```cpp
+virtual void LookUpPriority(const FServerQueuePlayerInfo& Player, FServerQueueOnPriorityLookup OnComplete) override
+{
+	FetchPriority(Player.PlayerId, [OnComplete](bool bSucceeded, EServerQueuePriority Priority)
+	{
+		OnComplete.ExecuteIfBound(bSucceeded, Priority);
+	});
+}
+```
+
+The default `LookUpPriority` calls `ResolvePriority` and always reports success. `ResolvePriority` must still be
+implemented, since it is pure virtual.
+
 ## Auth provider
 
 ```cpp

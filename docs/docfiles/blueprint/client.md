@@ -74,6 +74,9 @@ title: Client
 |---|---|
 | **Format Estimated Wait** | Turns seconds into display text |
 | **Get Client State Text** | Display text for a client state |
+| **Get Join Result Text** | Display text for a join result, for **On Join Refused** |
+| **Get Reject Reason Text** | Display text for a reject reason, for **On Rejected** |
+| **Get Reservation Expired Text** | Display text for **On Reservation Expired** |
 | **Get Session Queue Length** | The number of waiting players on a session search result, see [Server browser](../features/server-browser) |
 | **Get Session Queue Address** | The queue address ("host:port") of a session search result, for **Join Queue**. See [Server browser](../features/server-browser) |
 | **Get Player Queue Id** | The queue id for a unique net id, for [parties](../features/parties) |

@@ -11,11 +11,19 @@ Run the server and clients from the editor binaries with `-server` and `-game`, 
 `-QueueTotalSlots=1` so a second client has to queue, and `ServerQueue.Status` on the server to print the beacon
 state, the slots and the queue.
 
-## Automation tests
+## Checking an installed copy
 
-The plugin ships with automation tests under `ServerQueue.Core.*`, `ServerQueue.Providers.*` and
-`ServerQueue.Validation.*`, and `ServerQueue.Steam.*` in Server Queue Steam. Run them from
-**Tools → Session Frontend → Automation**.
+The automation tests are not shipped with the plugin. To check an installed copy, use the demo:
+
+1. Start a server on the demo map with one slot (see [Demo](demo), step 1).
+2. Start three clients and press **Join** in each. The first gets in; the others wait with their position shown.
+3. Close the first client: the next one gets the slot. A client that connects straight to the game port while the
+   server is full is refused.
+4. Run `ServerQueue.Validate` on the server and check that it reports no errors.
+
+For Steam verification, see [Steam](../features/steam#testing).
+
+## Your own tests
 
 The queue logic lives in `FServerQueueCore`, which has no networking and takes the current time on every call, so
 your own tests can drive it directly. See [C++](../cpp/cpp-overview).
