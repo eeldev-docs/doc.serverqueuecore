@@ -35,6 +35,7 @@ working queue in a few minutes.
 | **[Parties](docfiles/features/parties)** | Friends hold one place in the queue and get all their slots at once. |
 | **[Map changes and reconnects](docfiles/getting_started/how-it-works#map-changes-and-reconnects)** | Players in the game come back through a grace period; waiting players keep their position. |
 | **[Server browser](docfiles/features/server-browser)** | Publishes the number of waiting players into the online session: "64/64 (+12 waiting)". |
+| **[Listen servers and P2P](docfiles/features/listen-servers-p2p)** | Run the queue on listen servers, and over Steam or EOS P2P without an open UDP port. |
 | **[Queue panel](docfiles/features/queue-panel)** | A ready-made widget with address box, Join and Leave, position and wait estimate. |
 | **[Setup validation](docfiles/getting_started/quick-start#validate-the-setup)** | One click checks the beacon, game session, slots and providers. |
 | **[Blueprint](docfiles/blueprint/client) + [C++](docfiles/cpp/cpp-overview)** | Subsystems, events and nodes, plus a networking-free queue core you can drive and test directly. |
@@ -60,4 +61,4 @@ working queue in a few minutes.
 
 Windows and Linux servers.
 
-The current version is ServerQueueCore 0.7.0, with Server Queue Steam 0.1.0. See the [Changelog](changelog).
+The current version is ServerQueueCore 1.0.0, with Server Queue Steam 0.1.0. See the [Changelog](changelog).

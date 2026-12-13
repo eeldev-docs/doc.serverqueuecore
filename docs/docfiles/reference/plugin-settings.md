@@ -64,6 +64,7 @@ title: Plugin Settings
 | Setting | Default | Command line | Description |
 |---|---|---|---|
 | Auto Start Beacon Host | On | | Start the queue beacon when a server world begins play. With it off, **Start Beacon Host** starts the beacon and the queue |
-| Run On Listen Server | Off | | Also run the queue on listen servers. Dedicated servers always run it. The host's own player takes no slot |
+| Run On Listen Server | Off | | Also run the queue on listen servers. Dedicated servers always run it. The host's own player takes no slot. See [Listen servers and P2P](../features/listen-servers-p2p) |
 | Beacon Port | 15000 | `-BeaconPort=` | Port the beacon listens on, and the default port clients connect to |
+| Beacon Net Driver Definition | `BeaconNetDriver` | `-QueueBeaconDriver=` | Net driver definition the beacon uses on server and client. Point it at a P2P driver to queue without an open UDP port, see [Listen servers and P2P](../features/listen-servers-p2p) |
 | Min Ping Interval | 0.25 s | | Faster pings from one client are ignored |

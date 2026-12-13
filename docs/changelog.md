@@ -4,9 +4,23 @@ title: Changelog
 
 # Changelog
 
-## ServerQueueCore 0.7.0
+## ServerQueueCore 1.0.0
 
-ServerQueueCore is no longer in beta.
+First release on Fab. ServerQueueCore is no longer in beta.
+
+### New
+
+- **Beacon Net Driver Definition** setting (`-QueueBeaconDriver=`): the queue beacon can use any net driver
+  definition, so it can run over a P2P driver such as SteamSockets, SteamCoreSockets or NetDriverEOS without an open
+  UDP port. See [Listen servers and P2P](docfiles/features/listen-servers-p2p).
+- Queue addresses from P2P drivers: `steam.<SteamID64>:<port>` and `EOS:<ProductUserId>`, with or without brackets.
+  For EOS addresses with a socket name, the client travels to the game socket instead of the queue socket.
+- Setup validation warns when only one of the game and the queue beacon uses a P2P driver, and reports a missing
+  beacon net driver definition by name.
+- The "Queue beacon listening" log line shows the driver, its definition, its address and whether the server is a
+  listen server.
+
+## ServerQueueCore 0.7.0
 
 ### Security
 
@@ -83,7 +97,7 @@ ServerQueueCore is no longer in beta.
 
 ## Server Queue Steam 0.1.0
 
-First release of the [Steam](docfiles/features/steam) add-on. Needs ServerQueueCore 0.7.0 or later.
+First release of the [Steam](docfiles/features/steam) add-on. Needs ServerQueueCore 1.0.0 or later.
 
 - Steam session ticket verification through SteamCore PRO, on SteamCore's or the engine's Steam online subsystem.
 - Players verified by Steam count as trusted, so their priorities and reserved slots apply.

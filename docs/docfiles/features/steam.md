@@ -6,7 +6,7 @@ title: Steam
 # Steam
 
 **Server Queue Steam** is an add-on plugin that only lets players into the queue when Steam accepts their session
-ticket. It is built on [SteamCore PRO](https://steamcore-pro.eeldev.com) and needs ServerQueueCore 0.7.0 or later. The
+ticket. It is built on [SteamCore PRO](https://steamcore-pro.eeldev.com) and needs ServerQueueCore 1.0.0 or later. The
 current version is 0.1.0.
 
 ## Setup
@@ -66,7 +66,8 @@ persistent account, 4 is anonymous.
 
 ## Steam sockets
 
-The queue beacon uses the net driver set for **BeaconNetDriver**, not the game's **GameNetDriver**. By default both
+The queue beacon uses the net driver definition set in **Beacon Net Driver Definition** (**BeaconNetDriver** by
+default), not the game's **GameNetDriver**. See also [Listen servers and P2P](listen-servers-p2p). By default both
 are the engine's `IpNetDriver`, so the beacon port (15000) is a UDP port that must be open on the server, like the
 game port.
 
