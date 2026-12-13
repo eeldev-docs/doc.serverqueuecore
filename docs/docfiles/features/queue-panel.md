@@ -20,7 +20,8 @@ widgets, with exactly these names, and the panel drives them:
 | `PositionText` | Text Block |
 | `WaitText` | Text Block |
 
-**On Display Updated** fires after every update, for anything else you want to show.
+**On Display Updated** fires after every update, for anything else you want to show. See the
+[queue panel example](../blueprint/provider-and-ui-examples#queue-panel).
 
 ## Why the player is not queued
 

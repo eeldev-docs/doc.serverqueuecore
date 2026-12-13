@@ -6,12 +6,14 @@ title: Client
 # Client
 
 **Server Queue Client Subsystem** (Game Instance subsystem) is everything a client needs to queue for a server.
+See [Client examples](client-examples) for Blueprint graphs.
 
 ## Functions
 
 | Function | Description |
 |---|---|
 | **Set Auth Ticket** | The ticket sent to the server's [auth provider](../features/player-verification). Call before **Join Queue** |
+| **Get Auth Ticket** | The ticket set with **Set Auth Ticket** |
 | **Join Queue** | Queues for a server (`host[:beacon port]`) and travels there when a slot is ready |
 | **Join Queue With Party** | Queues as [party](../features/parties) leader with the listed member ids |
 | **Join Queue As Party Member** | Joins the leader's party in the queue |
@@ -21,6 +23,8 @@ title: Client
 | **Disconnect** | Closes the beacon connection |
 | **Ping** | Pings the beacon; the answer arrives in **On Pong** |
 | **Get State** | The client state, see below |
+| **Is Connected** | Whether the client is connected to a queue beacon and welcomed (after **On Welcome**) |
+| **Get Last Server Info** | The server's info from the last **On Welcome** or **On Pong**: players, max players and map |
 | **Get Queue Position**, **Get Queue Length** | Position and length in places; a waiting party counts once |
 | **Get Estimated Wait** | Estimated wait in seconds |
 | **Is In Party**, **Get Party Num Joined**, **Get Party Size** | Party progress while waiting |
@@ -78,5 +82,6 @@ title: Client
 | **Get Reject Reason Text** | Display text for a reject reason, for **On Rejected** |
 | **Get Reservation Expired Text** | Display text for **On Reservation Expired** |
 | **Get Session Queue Length** | The number of waiting players on a session search result, see [Server browser](../features/server-browser) |
+| **Get Session Setting** | A setting the server advertises in its session, for example with [Create Server Queue Session](server#create-server-queue-session) |
 | **Get Session Queue Address** | The queue address ("host:port") of a session search result, for **Join Queue**. See [Server browser](../features/server-browser) |
 | **Get Player Queue Id** | The queue id for a unique net id, for [parties](../features/parties) |

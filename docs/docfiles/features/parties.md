@@ -13,7 +13,7 @@ behind in the queue while the others play.
 
 The ids come from your own party or lobby system: a bare player id (for example a SteamID64), or a queue id from
 **Get Player Queue Id** on a player state's unique net id. A member may call before the leader; their client keeps
-asking until the leader's party is in the queue.
+asking until the leader's party is in the queue. See the [party example](../blueprint/client-examples#queue-as-a-party).
 
 From the console:
 

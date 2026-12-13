@@ -20,9 +20,14 @@ the **Server Queue Subsystem** and publish the numbers yourself.
 of joining the session directly, so the player waits in the queue when the server is full. The server publishes its
 beacon port in the session for this (`BEACONPORT`).
 
-```text
-Find Sessions → For Each result → Get Session Queue Address → Join Queue
-```
+See the [server browser example](../blueprint/client-examples#server-browser).
+
+## Creating the session on a dedicated server
+
+The engine's **Create Session** node needs a logged in player, so it does not work on a dedicated server. Use
+**Create Server Queue Session** instead, with a server name and the settings to advertise, for example `MAPNAME`.
+Clients read them from a search result with **Get Session Setting**. See the
+[example](../blueprint/server-examples#create-the-session).
 
 :::note
 The NULL online subsystem leaves full servers out of LAN search results, so on LAN a full server, the one with a queue,

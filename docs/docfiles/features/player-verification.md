@@ -12,7 +12,7 @@ players get a slot through the queue.
 | Provider | Check |
 |---|---|
 | HTTP | `POST` to **Auth Url** with the player id, id type and ticket |
-| Blueprint | Subclass **Blueprint Auth Provider** and override **Is Player Valid** |
+| Blueprint | Subclass **Blueprint Auth Provider** and override **Is Player Valid**, see the [example](../blueprint/provider-and-ui-examples#blueprint-auth-provider) |
 | Steam | Steam session tickets through the Steam game server API, in the [Server Queue Steam](steam) add-on |
 | Your own | Subclass `UServerQueueAuthProvider` in C++, see [Custom providers](../cpp/custom-providers) |
 
@@ -38,7 +38,7 @@ Everybody else queues as Regular, whatever the permission providers say, and the
 
 **Trust Player Identity** can also be turned on with `-QueueTrustPlayerIdentity` on the server command line.
 **Mark Player Verified**, **Clear Player Verified** and **Is Player Trusted** are on the
-[Server Queue Subsystem](../blueprint/server).
+[Server Queue Subsystem](../blueprint/server), see the [example](../blueprint/server-examples#trusted-identity).
 
 A direct login carries no ticket, so it gets priorities only with **Trust Player Identity** or **Mark Player
 Verified**.

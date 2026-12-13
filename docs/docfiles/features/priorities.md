@@ -24,7 +24,7 @@ Results are cached for **Priority Cache Duration** (5 minutes by default).
 | Config (on by default) | **Priority List** in Project Settings |
 | File | A JSON file on the server, reread when it changes |
 | HTTP | `GET` **Priority Url**, with `{id}`, `{type}` and `{key}` replaced |
-| Blueprint | Subclass **Blueprint Permission Provider** and override **Get Priority** |
+| Blueprint | Subclass **Blueprint Permission Provider** and override **Get Priority**, see the [example](../blueprint/provider-and-ui-examples#blueprint-permission-provider) |
 
 Add providers to **Permission Providers** in Project Settings, or pass one on the server command line with
 `-QueuePermissionProvider=<class path>`.

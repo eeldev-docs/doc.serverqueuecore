@@ -5,6 +5,8 @@ title: Server
 
 # Server
 
+See [Server examples](server-examples) for Blueprint graphs.
+
 ## Server Queue Subsystem
 
 Game Instance subsystem, active on the server.
@@ -39,9 +41,25 @@ server world begins play, so you only need it to control the beacon yourself.
 | **Is Hosting** | Whether the beacon is listening |
 | **Get Beacon Port** | The port the beacon listens on, or 0 when it is not hosting |
 
+## Create Server Queue Session
+
+The engine's **Create Session** node needs a logged in player, so it does not work on a dedicated server. **Create
+Server Queue Session** creates the online game session on a dedicated or listen server with the default online
+subsystem, and calls **On Success** or **On Failure**.
+
+| Input | Description |
+|---|---|
+| **Server Name** | Shown as the session's owner in search results |
+| **Max Players** | The session's player count; 0 uses **Total Slots** |
+| **Use LAN** | A LAN session |
+| **Settings** | Advertised in the session, for example `MAPNAME`. Clients read them with **Get Session Setting** |
+
+When the game session already exists, it succeeds without creating another. See the
+[example](server-examples#create-the-session).
+
 ## Blueprint providers
 
-Subclass these in Blueprint and add them in Project Settings:
+Subclass these in Blueprint and add them in Project Settings (see [Provider and UI examples](provider-and-ui-examples)):
 
 | Class | Override | See |
 |---|---|---|
