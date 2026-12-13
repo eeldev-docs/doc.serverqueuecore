@@ -42,5 +42,5 @@ Map changes are handled:
 
 ## Versions
 
-Clients and servers must run the same plugin version. The queue protocol (version 3 since 0.6.0) is checked when a
+Clients and servers must run the same plugin version. The queue protocol version is checked when a
 client connects, and a mismatch is rejected with **Protocol Mismatch**.
