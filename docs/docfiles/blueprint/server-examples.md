@@ -27,7 +27,11 @@ server list. The getters read the queue at any time: **Is Active**, **Get Queue 
 **Get Num Waiting Players** (party members included), **Get Num Players In Game** and **Get Num Free Slots** for the
 public or reserved pool.
 
-![Queue status](/img/blueprints/bp-server-queue-status.png)
+![Bind On Queue Status Changed](/img/blueprints/bp-server-status-bind.png)
+
+![On Queue Status Changed](/img/blueprints/bp-server-status-changed.png)
+
+![Read the queue](/img/blueprints/bp-server-status-print.png)
 
 ## Admin tools
 
@@ -35,7 +39,11 @@ public or reserved pool.
 Admin**. **Set Player Priority** sets a player's priority until the next reload. **Get Player Priority** checks that
 the player who asks for an admin action is an admin, here before **Reload Settings**.
 
-![Admin tools](/img/blueprints/bp-server-admin.png)
+![Remove Player](/img/blueprints/bp-server-admin-remove.png)
+
+![Set Player Priority](/img/blueprints/bp-server-admin-vip.png)
+
+![Get Player Priority and Reload Settings](/img/blueprints/bp-server-admin-reload.png)
 
 ## Trusted identity
 
@@ -43,7 +51,9 @@ When your own backend has checked a player, **Mark Player Verified** trusts thei
 slots and priority kick apply. **Clear Player Verified** takes the mark away, and **Is Player Trusted** tells whether a
 player is trusted. See [Trusted identity](../features/player-verification#trusted-identity).
 
-![Trusted identity](/img/blueprints/bp-server-trusted-identity.png)
+![Mark Player Verified on login](/img/blueprints/bp-server-trusted-login.png)
+
+![Clear Player Verified on logout](/img/blueprints/bp-server-trusted-logout.png)
 
 ## Beacon host
 
@@ -52,4 +62,8 @@ the queue beacon; **Get Beacon Port** gives its port. **Stop Beacon Host** stops
 Down Queue** tells the connected players that the server is shutting down; **Is Hosting** and **Is Shutting Down**
 keep it from running twice.
 
-![Beacon host](/img/blueprints/bp-server-beacon-host.png)
+![Start Beacon Host](/img/blueprints/bp-server-beacon-start.png)
+
+![Stop Beacon Host](/img/blueprints/bp-server-beacon-stop.png)
+
+![Shut Down Queue](/img/blueprints/bp-server-beacon-shutdown.png)

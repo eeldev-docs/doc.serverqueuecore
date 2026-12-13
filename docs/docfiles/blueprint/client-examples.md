@@ -23,7 +23,13 @@ Bind the events once, for example on Begin Play. **Get Client State Text** and *
 state and the wait estimate into display text. With **Auto Travel On Slot Ready** on (the default), the client travels
 to the server by itself after **On Slot Ready**.
 
-![Follow the queue](/img/blueprints/bp-client-queue-status.png)
+![Bind the events](/img/blueprints/bp-client-queue-status-bind.png)
+
+![On State Changed](/img/blueprints/bp-client-queue-status-state.png)
+
+![On Queue Updated](/img/blueprints/bp-client-queue-status-updated.png)
+
+![On Slot Ready](/img/blueprints/bp-client-queue-status-slot-ready.png)
 
 ## Tell the player why they are not queued
 
@@ -31,7 +37,15 @@ to the server by itself after **On Slot Ready**.
 longer queued. **Get Join Result Text**, **Get Reject Reason Text** and **Get Reservation Expired Text** give the
 text to show.
 
-![Tell the player why they are not queued](/img/blueprints/bp-client-queue-problems.png)
+![Bind the events](/img/blueprints/bp-client-problems-bind.png)
+
+![On Join Refused](/img/blueprints/bp-client-problems-join-refused.png)
+
+![On Rejected](/img/blueprints/bp-client-problems-rejected.png)
+
+![On Reservation Expired](/img/blueprints/bp-client-problems-reservation-expired.png)
+
+![On Connection Lost](/img/blueprints/bp-client-problems-connection-lost.png)
 
 ## Leave the queue, or travel yourself
 
@@ -39,7 +53,11 @@ text to show.
 Ready** off, call **Travel To Server** after **On Slot Ready**, before the reservation expires: for example after a
 ready check.
 
-![Leave the queue, or travel yourself](/img/blueprints/bp-client-leave-and-travel.png)
+![Leave Queue](/img/blueprints/bp-client-leave-queue.png)
+
+![Bind On Slot Ready](/img/blueprints/bp-client-manual-travel-bind.png)
+
+![Travel To Server](/img/blueprints/bp-client-manual-travel.png)
 
 ## Ping a server
 
@@ -47,7 +65,11 @@ ready check.
 **Ping** asks for the round trip, and **On Pong** answers with it and the server's info (players, max players, map).
 **Disconnect** closes the connection.
 
-![Ping a server](/img/blueprints/bp-client-ping-server.png)
+![Connect To Server](/img/blueprints/bp-client-ping-connect.png)
+
+![On Welcome](/img/blueprints/bp-client-ping-welcome.png)
+
+![On Pong](/img/blueprints/bp-client-ping-pong.png)
 
 ## Read the queue state
 
@@ -64,7 +86,13 @@ Member** with the leader's id. **Get Player Queue Id** gives a player's id from 
 to send to the leader through your party or lobby system. **On Party Updated** tells how many members are in the
 queue. See [Parties](../features/parties).
 
-![Queue as a party](/img/blueprints/bp-client-party.png)
+![Get Player Queue Id](/img/blueprints/bp-client-party-queue-id.png)
+
+![Join Queue With Party](/img/blueprints/bp-client-party-leader.png)
+
+![Join Queue As Party Member](/img/blueprints/bp-client-party-member.png)
+
+![On Party Updated](/img/blueprints/bp-client-party-updated.png)
 
 ## Server browser
 
@@ -73,4 +101,6 @@ waiting players, **Get Session Setting** reads a setting the server advertises (
 [Create Server Queue Session](server-examples#create-the-session)), and **Get Session Queue Address** gives the
 address for **Join Queue**. See [Server browser](../features/server-browser).
 
-![Server browser](/img/blueprints/bp-client-server-browser.png)
+![Find Sessions](/img/blueprints/bp-client-server-browser-find.png)
+
+![Join Queue from a search result](/img/blueprints/bp-client-server-browser-join.png)

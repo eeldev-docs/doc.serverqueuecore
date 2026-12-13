@@ -35,4 +35,6 @@ A Widget Blueprint with **Server Queue Widget** as parent. The widgets named `Ad
 players are ahead while queued, and **Get Problem Text** when the player is not queued. Your own buttons can call the
 panel's **Join Queue** and **Leave Queue**.
 
-![Queue panel graph](/img/blueprints/bp-queue-panel-graph.png)
+![On Display Updated](/img/blueprints/bp-queue-panel-display-updated.png)
+
+![Your own button](/img/blueprints/bp-queue-panel-retry.png)
