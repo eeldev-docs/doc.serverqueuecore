@@ -4,12 +4,17 @@ sidebar_position: 2
 
 # Purchase Plugin
 
-ServerQueueCore will be available on Fab.
-
 ## Fab Marketplace
-- [All eelDev plugins](https://www.fab.com/sellers/eelDev)
 
-Want to try it first? Run the [demo](docfiles/getting_started/demo).
+[Browse eelDev on Fab](https://www.fab.com/sellers/eelDev) and search for **Server Queue Core**. [Install the plugin](docfiles/getting_started/installing-plugin) for your engine version.
+
+| What you want to do | What you need |
+|---|---|
+| Run a queue, reserve slots, use parties or verify players with HTTP or Blueprint | **Server Queue Core** |
+| Run the [Blueprint example](docfiles/getting_started/example-project) with Steam sessions or P2P | **Server Queue Core** and the Steam plugins included with Unreal Engine |
+| Verify Steam session tickets using the [Steam add-on](docfiles/features/steam) | **Server Queue Core**, **Server Queue Steam** and **SteamCore PRO** |
+
+[Download the example project](https://github.com/eeldev-ue4/ServerQueueExample/releases) for UE 5.8 or later. Install Core separately. The [demo map](docfiles/getting_started/demo) ships with Core.
 
 ## License
 

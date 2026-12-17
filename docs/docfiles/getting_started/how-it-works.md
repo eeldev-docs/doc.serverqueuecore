@@ -5,6 +5,13 @@ title: How it works
 
 # How it works
 
+<ol className="sq-flow" aria-label="Queue admission">
+  <li><strong>1. Client</strong>Join the queue</li>
+  <li><strong>2. Beacon</strong>Wait for a slot</li>
+  <li><strong>3. Reservation</strong>Get a one-time token</li>
+  <li><strong>4. Game server</strong>Check the token and admit the player</li>
+</ol>
+
 ## Waiting at the beacon
 
 Waiting players do not join the game. They hold a lightweight **Online Beacon** connection on a separate port

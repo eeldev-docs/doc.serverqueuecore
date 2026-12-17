@@ -33,7 +33,7 @@ to its name. In `DefaultEngine.ini`:
 |---|---|---|---|
 | SteamCore PRO sockets | `/Script/SteamCoreSockets.SteamCoreSocketsNetDriver` | `steam.<SteamID64>:<port>` | Virtual P2P port next to the game's |
 | Engine Steam sockets | `/Script/SteamSockets.SteamSocketsNetDriver` | `steam.<SteamID64>:<port>` | Virtual P2P port next to the game's |
-| Engine EOS | `/Script/SocketSubsystemEOS.NetDriverEOS` | `EOS:<ProductUserId>` (5.6: `EOS:<ProductUserId>:<socket>`) | Not used; the definition name keeps queue and game apart |
+| Engine EOS | `/Script/SocketSubsystemEOS.NetDriverEOS` | `EOS:<ProductUserId>` (5.5 and 5.6: `EOS:<ProductUserId>:<socket>`) | Not used; the definition name keeps queue and game apart |
 
 Addresses work with or without brackets. For an EOS address with a socket name, the client travels to the game
 socket instead of the queue socket.

@@ -17,7 +17,9 @@ Without this step the queue still tracks slots, but it cannot check the tokens p
 warning to the log.
 :::
 
-## 2. Open the beacon port
+## 2. Check the connection
+
+For Steam or EOS P2P, follow [Listen servers and P2P](../features/listen-servers-p2p) and continue with step 3. For IP connections, keep your game port accessible as well as the beacon port.
 
 Waiting players connect to the queue beacon, which listens on its own port next to the game port:
 **UDP 15000** by default. Open it in your firewall and on your hosting provider, or change it with **Beacon Port**
@@ -30,6 +32,8 @@ project removed it.
 
 **Project Settings → Plugins → Server Queue**: set **Total Slots** (the server's capacity) and, if you want them,
 **Reserved Slots** for higher priorities. See [Plugin Settings](../reference/plugin-settings) for everything else.
+
+**Allow Direct Join** is on by default. Turn it off if new players must always use the queue. For verified admission, also configure [player verification](../features/player-verification).
 
 ## 4. Join through the queue
 
@@ -53,3 +57,5 @@ Run **Tools → Validate Server Queue Setup** in the editor, or `ServerQueue.Val
 beacon net driver and port, your game modes' game session, the slot settings and the providers.
 
 A server runs the same checks when the queue starts and writes any problems to the log.
+
+Next, [test a full server](testing). If a check fails, see [Troubleshooting](../reference/troubleshooting). Before deployment, run the [production checklist](../reference/production-checklist).

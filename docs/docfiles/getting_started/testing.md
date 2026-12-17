@@ -8,7 +8,7 @@ title: Testing
 ## Locally
 
 Run the server and clients from the editor binaries with `-server` and `-game`, as in the [Demo](demo). Use
-`-QueueTotalSlots=1` so a second client has to queue, and `ServerQueue.Status` on the server to print the beacon
+`-QueueTotalSlots=1 -QueueGracePeriod=0` so a second client has to queue, and `ServerQueue.Status` on the server to print the beacon
 state, the slots and the queue.
 
 ## Checking an installed copy
@@ -20,6 +20,8 @@ The automation tests are not shipped with the plugin. To check an installed copy
 3. Close the first client: the next one gets the slot. A client that connects straight to the game port while the
    server is full is refused.
 4. Run `ServerQueue.Validate` on the server and check that it reports no errors.
+
+If a step fails, see [Troubleshooting](../reference/troubleshooting). Before shipping, run the [production checklist](../reference/production-checklist).
 
 For Steam verification, see [Steam](../features/steam#testing).
 

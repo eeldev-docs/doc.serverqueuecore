@@ -462,3 +462,37 @@ a.breadcrumbs__link:hover {
   margin: 0 calc(-1 * var(--ifm-pre-padding));
   padding: 0 var(--ifm-pre-padding);
 }
+
+/* Queue admission diagram */
+.markdown .sq-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+.markdown .sq-flow > li {
+  position: relative;
+  margin: 0;
+  padding: .8rem .55rem;
+  text-align: center;
+  font-size: .9rem;
+  line-height: 1.45;
+  background: var(--ifm-color-emphasis-100);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: .6rem;
+}
+.sq-flow strong { display: block; margin-bottom: .35rem; }
+.sq-flow li + li::before {
+  content: "→";
+  position: absolute;
+  left: -.85rem;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--ifm-color-primary);
+  font-size: 1.25rem;
+}
+@media (max-width: 760px), (min-width: 997px) and (max-width: 1250px) {
+  .markdown .sq-flow { grid-template-columns: 1fr; }
+  .sq-flow li + li::before { content: "↓"; top: -.85rem; left: 50%; }
+}

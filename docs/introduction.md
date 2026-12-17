@@ -22,6 +22,13 @@ New to the plugin? Start with [Installing the plugin](docfiles/getting_started/i
 working queue in a few minutes.
 :::
 
+## Choose your starting point
+
+- [Try the included demo](docfiles/getting_started/demo) with two clients and one slot.
+- [Download the Blueprint example](https://github.com/eeldev-ue4/ServerQueueExample/releases) for UE 5.8 or later and follow the [project guide](docfiles/getting_started/example-project).
+- [Compare Core and the Steam add-on](purchase-plugin) or check the [FAQ](docfiles/reference/faq).
+- [Troubleshoot a connection](docfiles/reference/troubleshooting) or run the [production checklist](docfiles/reference/production-checklist).
+
 ## Features
 
 | Feature | Description |
@@ -30,7 +37,7 @@ working queue in a few minutes.
 | **[Gated logins](docfiles/features/login-rules)** | The game server only lets in players with a reservation, a grace period or a free slot. |
 | **[Reserved slots](docfiles/features/priorities#reserved-slots)** | Part of the capacity is kept for higher priorities, optionally lent out while unused. |
 | **[Priorities](docfiles/features/priorities)** | Regular, Supporter, VIP and Admin from a config list, a JSON file, an HTTP service or Blueprint. |
-| **[Player verification](docfiles/features/player-verification)** | Only verified players get into the queue: HTTP, Blueprint or [Steam](docfiles/features/steam). Verification fails closed, and priorities only apply to trusted players. |
+| **[Player verification](docfiles/features/player-verification)** | Optionally verify players with HTTP, Blueprint or [Steam](docfiles/features/steam). Verification fails closed, and priorities only apply to trusted players. |
 | **[Priority kick](docfiles/features/priority-kick)** | Admins get in right away on a full server; the lowest priority player makes room. |
 | **[Parties](docfiles/features/parties)** | Friends hold one place in the queue and get all their slots at once. |
 | **[Map changes and reconnects](docfiles/getting_started/how-it-works#map-changes-and-reconnects)** | Players in the game come back through a grace period; waiting players keep their position. |

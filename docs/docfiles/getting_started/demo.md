@@ -14,8 +14,10 @@ Demo** in the Content Browser). It uses `ServerQueueDemoGameMode`, which sets th
 1. Start a server with one slot on the demo map:
 
    ```bash
-   UnrealEditor.exe YourProject.uproject /ServerQueueCore/Demo/ServerQueueDemo -server -log -QueueTotalSlots=1
+   UnrealEditor.exe YourProject.uproject /ServerQueueCore/Demo/ServerQueueDemo -server -log -QueueTotalSlots=1 -QueueGracePeriod=0
    ```
+
+   The demo command disables the normal 120-second reconnect grace period so you can see the next player enter immediately.
 
 2. Open the demo map in the editor and play it as **Standalone**, twice.
 3. Press **Join** in both windows.

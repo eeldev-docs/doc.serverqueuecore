@@ -5,7 +5,9 @@ title: Example project
 
 # Example project
 
-**ServerQueueExample** is a Blueprint-only Unreal Engine 5.8 project that uses the plugin from start to finish:
+[Download ServerQueueExample from GitHub Releases](https://github.com/eeldev-ue4/ServerQueueExample/releases). Under **Assets** for release **1.0**, choose **Source code (zip)**. Extract the entire archive, including `Content` and `Config`, before opening `ServerQueueExample.uproject`.
+
+This Blueprint project shows how to use Server Queue Core in a game.
 
 - **Queue**: join a full server's queue, see your position and estimated wait, travel in when a slot is free.
 - **[Priorities](../features/priorities) and reserved slots**: one of the two slots is reserved for VIP and up, and an
@@ -30,15 +32,17 @@ title: Example project
   the waiting players.
 - **Ready-made queue panel**: the same queue in a Widget Blueprint with **Server Queue Widget** as parent, which needs
   no graph.
-- **[Steam](../features/steam)**: the same project on Steam, with Steam ticket verification.
+- **Steam** sessions and optional P2P using the engine’s Online Subsystem Steam and Steam Sockets plugins.
 
 Everything is in `Content/ServerQueueExample`. There is no C++.
 
 ## Requirements
 
-- Unreal Engine 5.8.
-- The plugins **Server Queue Core**, **Server Queue Steam** and **SteamCore PRO**, in the engine or in the project's
-  `Plugins` folder.
+- Unreal Engine **5.8 or later**. The example assets were saved in 5.8. For UE 5.5–5.7, use the [included demo map](demo).
+- [Server Queue Core](installing-plugin) **1.0.0 or later**, installed separately.
+- The project enables **Online Subsystem Steam** and **Steam Sockets**, both included with Unreal Engine.
+
+You can run the local example without a Steam account. SteamCore PRO and Server Queue Steam are optional and only needed here if you add [Steam ticket verification](../features/steam).
 
 ## Run it
 
@@ -52,7 +56,7 @@ Players start on the menu map (`Maps/Menu`), and the server runs `Maps/Game`.
 
    Or use `Start-Server.ps1`, which takes the queue settings as parameters, for example
    `.\Start-Server.ps1 -Slots 3 -ReservedSlots 0 -LendReservedSlots`. Its other parameters are `-MaxQueueLength`,
-   `-Port`, `-BeaconPort`, `-PriorityFile`, `-Steam`, `-SteamSockets` and `-Engine` (the engine folder, `UE_5.8` by default).
+   `-Port`, `-BeaconPort`, `-PriorityFile`, `-BeaconDriver`, `-ExtraArgs`, `-Steam`, `-SteamSockets` and `-Engine` (the engine folder, `UE_5.8` by default).
 
 2. Start three or more games, from the editor (**Play → Standalone Game**) or with:
 
@@ -82,7 +86,7 @@ queue. Then try these:
 | Start a second server with `-port=7778 -BeaconPort=15001`, then **Find servers** | Both servers are listed, each with its own queue address and queue length. **Join queue** on a row queues for that server |
 | **Host game** in one game, then **Join queue** in two others | The first game hosts a listen server with the queue (**Run On Listen Server**). The host's own player takes no slot, so the first player gets in and the second waits |
 | **Ready-made panel** | The same queue in a panel without a graph of its own. **Back to the example menu** returns |
-| **Find servers** | The server shows up with its players, queue length and queue address |
+| **Find servers** while a LAN server has a free slot | The row shows the player count, queue length and queue address |
 | **Ping** on a server row | Connects to its queue beacon, shows the round trip, players and map, and disconnects |
 | A party | Copy the members' queue ids from their menus into **Members' queue ids** and press **Queue as leader**. Then press **Join leader's party** in each member's game, with the leader's queue id |
 
@@ -94,6 +98,10 @@ The demo tickets are not secure, because any player can type `admin`. A real gam
 Steam or its own auth provider, and gives priorities by player id.
 :::
 
+### Test trusted identity
+
+On a local test server, pass `-QueueAuthProvider=` to disable the demo verifier. Assign VIP to a waiting player in the priority file and restart the test. The player queues as Regular because their identity is unverified. Repeat with `-QueueTrustPlayerIdentity` as well to see the VIP priority take effect. Remove both overrides after testing. See [Trusted identity](../features/player-verification#trusted-identity).
+
 ## What is where
 
 | Asset | Shows |
@@ -104,7 +112,7 @@ Steam or its own auth provider, and gives priorities by player id.
 | `UI/WBP_GameHud` | In the game: the server's queue status, **Leave server**, and the **Admin** box |
 | `Blueprints/BP_ExampleGameState` | On the server, **On Queue Status Changed** with **Get Num Waiting Players** and **Get Num Free Slots**, copied into replicated variables for the HUD |
 | `Blueprints/BP_GamePlayerController` | Shows the HUD and runs its admin buttons on the server: the pure function **Is Admin** checks with **Get Player Priority** that the player is an admin, and **Get Admin Target Id** reads the HUD's Admin box, then **Set Player Priority**, **Remove Player**, **Reload Settings**, **Stop Beacon Host** and **Start Beacon Host** (pause and resume), or **Shut Down Queue** followed by quit three seconds later |
-| `Blueprints/BP_ExampleGameMode` | The server side: **Server Queue Game Session** as the game session class, **On Queue Status Changed** written to the log, and the online session for the server browser (SteamCore PRO's **Create SteamCore PRO Session**, which works on a dedicated server). **Is Server** makes it run on a listen server too |
+| `Blueprints/BP_ExampleGameMode` | The server side: **Server Queue Game Session** as the game session class, **On Queue Status Changed** written to the log, and the online session for the server browser using [Create Server Queue Session](../features/server-browser#creating-the-session-on-a-dedicated-server). **Is Server** makes it run on a listen server too |
 | `Blueprints/BP_MenuGameMode`, `BP_MenuPlayerController` | Show the menu |
 | `Providers/BP_DemoPriorityProvider` | A **Blueprint Permission Provider**: priority by player id (**Id Priorities**), else by the demo ticket |
 | `Providers/BP_DemoAuthProvider` | A **Blueprint Auth Provider**: refuses the ticket "bad" |
@@ -121,34 +129,25 @@ server has a free slot. On Steam, full servers are listed too.
 
 ## Steam
 
-Steam must be running, and each game needs its own Steam account. A second game on the same account is refused
-because that account is already in the game. One account is enough to try it: start the server and one game on the
-same computer, and join `127.0.0.1`. App 480 is Valve's Spacewar test app; use your own app id for a real game.
+Start Steam and sign in with a separate account for each client. The example uses test app 480. Use your own app ID for a released game.
 
-Add these to the server and to every game:
+1. From the extracted project folder, run `.\Start-Server.ps1 -Steam` in PowerShell. This selects Steam and passes `-InternetSession` so the example game mode creates an online session.
+2. Launch each client with these arguments in addition to the client command above.
 
-```bash
--ini:Engine:[OnlineSubsystem]:DefaultPlatformService=SteamCore -ini:Engine:[OnlineSubsystemSteamCore]:bEnabled=true
-```
+   ```text
+   -ini:Engine:[OnlineSubsystem]:DefaultPlatformService=Steam -ini:Engine:[OnlineSubsystemSteam]:bEnabled=true
+   ```
 
-Add these to the server as well:
+3. For a local UDP test, join `127.0.0.1`. For discovery, untick **LAN** and press **Find servers**. Other games share app 480, so your server may be missing from the first results.
 
-```bash
--InternetSession -QueueAuthProvider=/Script/ServerQueueSteam.ServerQueueSteamAuthProvider
-```
-
-`-InternetSession` makes `BP_ExampleGameMode` create an internet session, which logs the server on to Steam. The Steam
-auth provider then lets in only players whose Steam session ticket Steam accepts, and each game sends a new ticket by
-itself. Queue ids are SteamIDs, so give priorities in `BP_DemoPriorityProvider`'s **Id Priorities**. Untick **LAN**
-before you press **Find servers**.
+The example still uses **BP_DemoAuthProvider**. For Steam ticket checks, follow [Server Queue Steam setup](../features/steam#setup) on the server and clients. Use Steam IDs in **Id Priorities**.
 
 ### Over Steam's network
 
-The project's net drivers are SteamCore's Steam sockets, with `IpNetDriver` as fallback, so by default everything
-runs over plain UDP. Add `-ini:Engine:[OnlineSubsystemSteamCore]:bUseSteamNetworking=true` to the server and the game,
-or start the server with `.\Start-Server.ps1 -SteamSockets`. The game and the queue beacon then both go over Steam P2P:
-port 15000 becomes a virtual port on the server's Steam id, and no port has to be opened. The queue address is
-`steam.<server Steam id>:15000`. Type it in the game's console as `ServerQueue.Join steam.<id>:15000`. **Find servers**
-gives it too with your own app id; on app 480 the first results are other games' servers, so yours may not be
-listed. The server's log shows the id as `Now tracking socket ... for addr <id>:15000`.
-See [Steam sockets](../features/steam#steam-sockets).
+Run `.\Start-Server.ps1 -SteamSockets` instead of the server command above. Add both options below to the Steam client arguments, including on a client that will use **Host game**.
+
+```text
+-ini:Engine:[OnlineSubsystemSteam]:bUseSteamNetworking=true -ini:Engine:[OnlineSubsystemSteam]:bAllowP2PPacketRelay=true
+```
+
+Look for **Queue beacon listening** in the host log. Check that the driver is `SteamSocketsNetDriver` and copy the address into **Join queue**, for example `steam.<server Steam ID>:15000`. Here 15000 is a virtual port. If you see `IpNetDriver`, the project has fallen back to UDP. Check the [P2P driver settings](../features/listen-servers-p2p) on both sides.
