@@ -6,7 +6,9 @@ sidebar_position: 2
 
 ## Fab Marketplace
 
-[Browse eelDev on Fab](https://www.fab.com/sellers/eelDev) and search for **Server Queue Core**. [Install the plugin](docfiles/getting_started/installing-plugin) for your engine version.
+[Get Server Queue Core on Fab](https://www.fab.com/listings/389cee47-2305-4297-b108-54909f5e078d). It is listed as
+**Server Queue - Multiplayer Queue & Reserved Slots**. Then [install the plugin](docfiles/getting_started/installing-plugin)
+for your engine version.
 
 | What you want to do | What you need |
 |---|---|

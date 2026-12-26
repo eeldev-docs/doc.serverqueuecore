@@ -8,7 +8,7 @@ title: Installing the plugin
 ## Install from Fab
 
 1. Open the **Epic Games Launcher** and go to **Unreal Engine → Library → Fab Library**.
-2. Search for **ServerQueueCore**.
+2. Search for **Server Queue**.
 3. Click **Install to Engine** and select your engine version (**5.5** to **5.9**).
 
 ## Enable the plugin

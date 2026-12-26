@@ -24,6 +24,7 @@ working queue in a few minutes.
 
 ## Choose your starting point
 
+- [Get Server Queue Core on Fab](https://www.fab.com/listings/389cee47-2305-4297-b108-54909f5e078d).
 - [Try the included demo](docfiles/getting_started/demo) with two clients and one slot.
 - [Download the Blueprint example](https://github.com/eeldev-ue4/ServerQueueExample/releases) for UE 5.8 or later and follow the [project guide](docfiles/getting_started/example-project).
 - [Compare Core and the Steam add-on](purchase-plugin) or check the [FAQ](docfiles/reference/faq).
