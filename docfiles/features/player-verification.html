@@ -12,7 +12,7 @@
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/assets/css/styles.863dcae1.css">
-<script src="/assets/js/runtime~main.e5f8a3e2.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.ad06f3eb.js" defer="defer"></script>
 <script src="/assets/js/main.2ddd6dbe.js" defer="defer"></script>
 </head>
 <body>
@@ -41,8 +41,10 @@
 <p>Without an auth provider, the queue lets players in with the player id the connection carries, like a normal login,
 but that id is not trusted for privileges. With one, the queue beacon asks the client for a ticket and only verified
 players get a slot through the queue.</p>
-<table><thead><tr><th>Provider</th><th>Check</th></tr></thead><tbody><tr><td>HTTP</td><td><code>POST</code> to <strong>Auth Url</strong> with the player id, id type and ticket</td></tr><tr><td>Blueprint</td><td>Subclass <strong>Blueprint Auth Provider</strong> and override <strong>Is Player Valid</strong>, see the <a class="" href="/docfiles/blueprint/provider-and-ui-examples#blueprint-auth-provider">example</a></td></tr><tr><td>Steam</td><td>Steam session tickets through the Steam game server API, in the <a class="" href="/docfiles/features/steam">Server Queue Steam</a> add-on</td></tr><tr><td>Your own</td><td>Subclass <code>UServerQueueAuthProvider</code> in C++, see <a class="" href="/docfiles/cpp/custom-providers">Custom providers</a></td></tr></tbody></table>
-<p>Set <strong>Auth Provider</strong> in Project Settings, or start the server with <code>-QueueAuthProvider=&lt;class path&gt;</code>.</p>
+<table><thead><tr><th>Provider</th><th>Check</th></tr></thead><tbody><tr><td>HTTP</td><td><code>POST</code> to <strong>Auth Url</strong> with the player id, id type and ticket</td></tr><tr><td>Blueprint</td><td>Subclass <strong>Blueprint Auth Provider</strong> and override <strong>Is Player Valid</strong> (without the override it refuses everyone), see the <a class="" href="/docfiles/blueprint/provider-and-ui-examples#blueprint-auth-provider">example</a></td></tr><tr><td>Steam</td><td>Steam session tickets through the Steam game server API, in the <a class="" href="/docfiles/features/steam">Server Queue Steam</a> add-on</td></tr><tr><td>Your own</td><td>Subclass <code>UServerQueueAuthProvider</code> in C++, see <a class="" href="/docfiles/cpp/custom-providers">Custom providers</a></td></tr></tbody></table>
+<p>Set <strong>Auth Provider</strong> in Project Settings, or start the server with <code>-QueueAuthProvider=&lt;class path&gt;</code>. The class path
+of the HTTP provider is <code>/Script/ServerQueueCore.ServerQueueHttpAuthProvider</code>; a Blueprint&#x27;s looks like
+<code>/Game/MyFolder/BP_MyAuth.BP_MyAuth_C</code>.</p>
 <div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Turn off Allow Direct Join</div><div class="admonitionContent_BuS1"><p>While <strong>Allow Direct Join</strong> is on, players can still connect straight to the game while slots are free, without
 being verified. Turn it off when verification matters, so every player comes through the verified queue. The setup
 validation warns about this.</p></div></div>
@@ -53,6 +55,9 @@ Everybody else queues as Regular, whatever the permission providers say, and the
 <p><strong>Trust Player Identity</strong> can also be turned on with <code>-QueueTrustPlayerIdentity</code> on the server command line.
 <strong>Mark Player Verified</strong>, <strong>Clear Player Verified</strong> and <strong>Is Player Trusted</strong> are on the
 <a class="" href="/docfiles/blueprint/server">Server Queue Subsystem</a>, see the <a class="" href="/docfiles/blueprint/server-examples#trusted-identity">example</a>.</p>
+<p><strong>Mark Player Verified</strong> takes the player&#x27;s queue id (<code>IdType:Id</code>, from <strong>Get Player Queue Id</strong>). Priority is read when
+a player joins the queue, so mark them before that. For a player who is already waiting, call <strong>Set Player Priority</strong>
+or <strong>Reload Settings</strong> afterwards.</p>
 <p>A direct login carries no ticket, so it gets priorities only with <strong>Trust Player Identity</strong> or <strong>Mark Player
 Verified</strong>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fails-closed">Fails closed<a href="#fails-closed" class="hash-link" aria-label="Direct link to Fails closed" title="Direct link to Fails closed" translate="no">​</a></h2>
@@ -65,16 +70,18 @@ a ticket. When it turns verification on, connected queue clients that were not v
 reconnect by themselves and send a ticket before they can get a slot.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-ticket">The ticket<a href="#the-ticket" class="hash-link" aria-label="Direct link to The ticket" title="Direct link to The ticket" translate="no">​</a></h2>
 <p>On the client, call <strong>Set Auth Ticket</strong> before <strong>Join Queue</strong> with the ticket your backend checks: an EOS id token,
-your own session token, and so on. Without it, the online subsystem&#x27;s access token is sent.</p>
+your own session token, and so on. Without it, the online subsystem&#x27;s access token is sent. The ticket is checked when
+the client connects to the beacon, so <strong>Connect To Server</strong> (to ping a server) needs a valid one too.</p>
 <p>Tickets that work only once, such as Steam session tickets, need a new one for every connection, reconnects
 included. Bind <code>OnMakeAuthTicket()</code> on the client subsystem in C++ for that (Server Queue Steam does it for you).</p>
 <p>Tickets are never written to the log. The engine&#x27;s beacon login line, which carries the whole login URL, is replaced
 by one that only says whether a ticket was sent.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="http">HTTP<a href="#http" class="hash-link" aria-label="Direct link to HTTP" title="Direct link to HTTP" translate="no">​</a></h2>
-<p>The server sends a <code>POST</code> to <strong>Auth Url</strong>:</p>
+<p>The server sends a <code>POST</code> to <strong>Auth Url</strong>. The URL can hold <code>{id}</code>, <code>{type}</code> and <code>{key}</code>, like <strong>Priority Url</strong>:</p>
 <div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#9CDCFE;--prism-background-color:#1E1E1E"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#9CDCFE;background-color:#1E1E1E"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#9CDCFE"><span class="token punctuation" style="color:rgb(212, 212, 212)">{</span><span class="token plain"> </span><span class="token property">&quot;playerId&quot;</span><span class="token operator" style="color:rgb(212, 212, 212)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(206, 145, 120)">&quot;76561198000000001&quot;</span><span class="token punctuation" style="color:rgb(212, 212, 212)">,</span><span class="token plain"> </span><span class="token property">&quot;idType&quot;</span><span class="token operator" style="color:rgb(212, 212, 212)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(206, 145, 120)">&quot;STEAM&quot;</span><span class="token punctuation" style="color:rgb(212, 212, 212)">,</span><span class="token plain"> </span><span class="token property">&quot;ticket&quot;</span><span class="token operator" style="color:rgb(212, 212, 212)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(206, 145, 120)">&quot;...&quot;</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(212, 212, 212)">}</span><br></div></code></pre></div></div>
 <p>The player is verified when the response is a 2xx with:</p>
 <div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#9CDCFE;--prism-background-color:#1E1E1E"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#9CDCFE;background-color:#1E1E1E"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#9CDCFE"><span class="token punctuation" style="color:rgb(212, 212, 212)">{</span><span class="token plain"> </span><span class="token property">&quot;valid&quot;</span><span class="token operator" style="color:rgb(212, 212, 212)">:</span><span class="token plain"> </span><span class="token boolean">true</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(212, 212, 212)">}</span><br></div></code></pre></div></div>
+<p>Anything else refuses the player, also no answer within <strong>Http Timeout</strong> (5 s).</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="headers-and-secret">Headers and secret<a href="#headers-and-secret" class="hash-link" aria-label="Direct link to Headers and secret" title="Direct link to Headers and secret" translate="no">​</a></h3>
 <p>Both HTTP providers send the <strong>Http Headers</strong> from the settings with every request, for example:</p>
 <table><thead><tr><th>Header</th><th>Value</th></tr></thead><tbody><tr><td><code>Authorization</code></td><td><code>Bearer {secret}</code></td></tr></tbody></table>

@@ -12,7 +12,7 @@
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/assets/css/styles.863dcae1.css">
-<script src="/assets/js/runtime~main.e5f8a3e2.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.ad06f3eb.js" defer="defer"></script>
 <script src="/assets/js/main.2ddd6dbe.js" defer="defer"></script>
 </head>
 <body>
@@ -45,8 +45,10 @@ behind in the queue while the others play.</p>
 <li class="">Each member calls <strong>Join Queue As Party Member</strong> with the same address and the leader&#x27;s id.</li>
 </ol>
 <p>The ids come from your own party or lobby system: a bare player id (for example a SteamID64), or a queue id from
-<strong>Get Player Queue Id</strong> on a player state&#x27;s unique net id. A member may call before the leader; their client keeps
-asking until the leader&#x27;s party is in the queue. See the <a class="" href="/docfiles/blueprint/client-examples#queue-as-a-party">party example</a>.</p>
+<strong>Get Player Queue Id</strong> on a player state&#x27;s unique net id. A bare id is read as an id on the caller&#x27;s own platform, so
+use queue ids when players can be on different platforms.</p>
+<p>A member may call before the leader; their client keeps asking, for up to <strong>Party Form Timeout</strong> (60 s), until the
+leader&#x27;s party is in the queue. See the <a class="" href="/docfiles/blueprint/client-examples#queue-as-a-party">party example</a>.</p>
 <p>From the console:</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#9CDCFE;--prism-background-color:#1E1E1E"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#9CDCFE;background-color:#1E1E1E"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#9CDCFE"><span class="token plain">ServerQueue.JoinWithParty 203.0.113.10 76561198000000002 76561198000000003</span><br></div><div class="token-line" style="color:#9CDCFE"><span class="token plain">ServerQueue.JoinParty 203.0.113.10 76561198000000001</span><br></div></code></pre></div></div>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="rules">Rules<a href="#rules" class="hash-link" aria-label="Direct link to Rules" title="Direct link to Rules" translate="no">​</a></h2>
