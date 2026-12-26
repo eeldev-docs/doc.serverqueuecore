@@ -12,6 +12,8 @@ must start as a listen server (for example `open MyMap?listen`); if it becomes o
 
 The host's own player never takes a queue slot, so **Total Slots** counts the other players. Priorities, reserved
 slots and priority kick still need a [trusted identity](player-verification#trusted-identity).
+[Server Queue Steam](steam) verification is for dedicated servers, so don't set it as the auth provider of a listen
+server.
 
 ## Queueing over P2P
 
@@ -27,7 +29,12 @@ to its name. In `DefaultEngine.ini`:
 !NetDriverDefinitions=ClearArray
 +NetDriverDefinitions=(DefName="GameNetDriver",DriverClassName="/Script/SteamCoreSockets.SteamCoreSocketsNetDriver",DriverClassNameFallback="/Script/OnlineSubsystemUtils.IpNetDriver")
 +NetDriverDefinitions=(DefName="BeaconNetDriver",DriverClassName="/Script/SteamCoreSockets.SteamCoreSocketsNetDriver",DriverClassNameFallback="/Script/OnlineSubsystemUtils.IpNetDriver")
++NetDriverDefinitions=(DefName="DemoNetDriver",DriverClassName="/Script/Engine.DemoNetDriver",DriverClassNameFallback="/Script/Engine.DemoNetDriver")
 ```
+
+`ClearArray` removes the engine's definitions, so the example adds `DemoNetDriver` (replays) back. The socket driver
+also needs its own setup: enable the plugin that provides it (SteamCore PRO, **SteamSockets** or
+**SocketSubsystemEOS**), and for Steam turn on `bUseSteamNetworking` (see [Steam sockets](steam#steam-sockets)).
 
 | Driver | Class | Queue address | Beacon Port |
 |---|---|---|---|
@@ -40,7 +47,7 @@ socket instead of the queue socket.
 
 **Get Session Queue Address** returns the right address for each of them from a session search result. The client
 travels to the game on the same host, so queue and game must use the same kind of driver. Setup validation warns
-when one of them is P2P and the other is not, and reports a beacon net driver definition that does not exist.
+when the two definitions use different driver classes, and reports a beacon net driver definition that does not exist.
 
 The "Queue beacon listening" line in the server log shows the driver, its definition, its address and whether the
 server is a listen server.

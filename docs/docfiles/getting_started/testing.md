@@ -7,9 +7,19 @@ title: Testing
 
 ## Locally
 
-Run the server and clients from the editor binaries with `-server` and `-game`, as in the [Demo](demo). Use
-`-QueueTotalSlots=1 -QueueGracePeriod=0` so a second client has to queue, and `ServerQueue.Status` on the server to print the beacon
-state, the slots and the queue.
+Run the server with `-server` as in the [Demo](demo), and the clients as **Standalone** games from the editor or with
+`-game`:
+
+```bash
+UnrealEditor.exe YourProject.uproject -game -windowed -log
+```
+
+Then run `ServerQueue.Join 127.0.0.1` in each client's console, or use your own menu. Use
+`-QueueTotalSlots=1 -QueueGracePeriod=0` on the server so a second client has to queue, and `ServerQueue.Status` on the
+server to print the beacon state, the slots and the queue.
+
+Every client needs its own player id. A second connection with the same id, for example two games on one Steam
+account, takes over the first one's place.
 
 ## Checking an installed copy
 

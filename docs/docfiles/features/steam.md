@@ -20,6 +20,12 @@ current version is 0.1.0.
 
 Nothing else is needed on the client: each connection to a queue gets a new Steam session ticket.
 
+:::caution Dedicated servers only
+The server checks tickets through the Steam game server, which SteamCore PRO and the engine's Steam subsystem start on
+dedicated servers. A listen server has none by default, so it would refuse every player. Don't set the Steam auth
+provider on listen servers.
+:::
+
 ## How it works
 
 - **Client:** the **Server Queue Steam Ticket Subsystem** makes a session ticket for every connection to a queue,
@@ -49,6 +55,7 @@ game server login token (GSLT) **before** it creates the session; the online sub
    your game's App ID. A token only logs on for that app, and one server at a time can use it.
 2. Give it to the server from an environment variable or a file, not the command line, which the server logs.
 3. Call **Log On** on SteamCore's **Steam Game Server**, wait until **B Logged On** is true, then create the session.
+   In C++, add `SteamCorePro` to your module's dependencies.
 
 ```cpp
 #include "SteamGameServer/SteamProGameServer.h"
@@ -92,12 +99,16 @@ virtual ports on the server's Steam id, so no port has to be opened, and the que
 travels to `steam.<server Steam id>:<game port>`. With relays off, the driver listens on real UDP ports with Steam's
 protocol, and the address is `ip:15000` as before.
 
+With the engine's Steam online subsystem, use `/Script/SteamSockets.SteamSocketsNetDriver`, enable the
+**SteamSockets** plugin and put the two settings under `[OnlineSubsystemSteam]`.
+
 The beacon and game ports must differ in both cases. When Steam networking is off or Steam is not running, the
 fallback `IpNetDriver` is used.
 
 ## Settings
 
-**Project Settings → Plugins → Server Queue Steam**:
+**Project Settings → Plugins → Server Queue Steam**, stored in `DefaultGame.ini` under
+`[/Script/ServerQueueSteam.ServerQueueSteamSettings]`:
 
 | Setting | Default | |
 |---|---|---|

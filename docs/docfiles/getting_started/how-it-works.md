@@ -38,11 +38,17 @@ A player's slot goes through these states:
 The public and reserved pools never hold more players together than **Total Slots**, also when the split changes at
 run time.
 
+## Estimated wait
+
+The wait estimate is based on how often queued players have recently been let in. It is unknown (**Format Estimated
+Wait** shows **Unknown**) until queued players or parties have been given slots at least twice.
+
 ## Map changes and reconnects
 
 Map changes are handled:
 
-- Players in the game return through their grace period.
+- Players in the game return through their grace period, so keep **Reconnect Grace Period** above 0 if your server
+  changes maps.
 - Waiting players reconnect to the queue automatically and keep their position. The server keeps it for
   **Queue Reconnect Timeout**, and the client keeps trying for **Client Reconnect Duration**.
 - A waiting player who gets a slot while disconnected keeps the reservation for the rest of their reconnect window.

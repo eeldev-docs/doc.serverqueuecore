@@ -9,7 +9,8 @@ The queue keeps the game session's **Max Players** at **Total Slots**. With **Pu
 writes the number of waiting players (party members included) into the online session, under **Session Queue Length
 Key** (`SQ_QUEUE`). A server list can then show "64/64 (+12 waiting)".
 
-Read it with **Get Session Queue Length** on a session search result.
+Read it with **Get Session Queue Length** on a session search result. It returns -1 for a server that does not publish
+it.
 
 For other server lists, for example Steam server rules or your own master server, bind **On Queue Status Changed** on
 the **Server Queue Subsystem** and publish the numbers yourself.
@@ -18,7 +19,8 @@ the **Server Queue Subsystem** and publish the numbers yourself.
 
 **Get Session Queue Address** gives a search result's queue address ("host:port"). Pass it to **Join Queue** instead
 of joining the session directly, so the player waits in the queue when the server is full. The server publishes its
-beacon port in the session for this (`BEACONPORT`).
+beacon port in the session for this (`BEACONPORT`), together with the queue length, so keep **Publish Queue To
+Session** on.
 
 See the [server browser example](../blueprint/client-examples#server-browser).
 

@@ -27,7 +27,12 @@ Results are cached for **Priority Cache Duration** (5 minutes by default).
 | Blueprint | Subclass **Blueprint Permission Provider** and override **Get Priority**, see the [example](../blueprint/provider-and-ui-examples#blueprint-permission-provider) |
 
 Add providers to **Permission Providers** in Project Settings, or pass one on the server command line with
-`-QueuePermissionProvider=<class path>`.
+`-QueuePermissionProvider=<class path>`. The built-in classes are
+`/Script/ServerQueueCore.ServerQueueFilePermissionProvider` and
+`/Script/ServerQueueCore.ServerQueueHttpPermissionProvider`.
+
+A Blueprint provider has to answer at once. For a web lookup, use the HTTP provider or a
+[C++ provider](../cpp/custom-providers).
 
 ### Player ids
 
@@ -48,6 +53,9 @@ paths start at the project directory.
 }
 ```
 
+Players already looked up keep their cached priority until **Priority Cache Duration** passes or you reload. Deleting
+the file removes all file priorities.
+
 ### HTTP
 
 The server sends `GET` to **Priority Url**, for example `https://api.example.com/priority?id={id}&type={type}`, and
@@ -56,6 +64,9 @@ expects:
 ```json
 { "priority": "VIP" }
 ```
+
+Answer `{ "priority": "Regular" }` for players you don't know: an error status or any other body counts as a
+[failed lookup](#failed-lookups).
 
 **Http Timeout** (5 s) limits how long it waits. The request carries the **Http Headers** from the settings, see
 [Headers and secret](player-verification#headers-and-secret).
@@ -73,11 +84,13 @@ A priority answer that arrives after the player left the queue is ignored: it do
 ### Direct logins
 
 Players joining through the queue always get their looked-up priority. A direct login (no queue) cannot wait for a
-lookup, so it uses the cached priority, or Regular on a first visit.
+lookup, so it uses the cached priority, or Regular on a first visit. It gets that priority only with **Trust Player Identity**
+or **Mark Player Verified**.
 
 ### Changing priorities on a running server
 
-- `ServerQueue.Priority <key or id> <priority>` sets a player's priority until the next reload and reorders the queue.
+- `ServerQueue.Priority <key or id> <priority>` (`Regular`, `Supporter`, `VIP` or `Admin`) sets a player's priority
+  until the next reload and reorders the queue. Like other priorities, it counts only for trusted players.
   It takes a full key (`STEAM:7656...`) for a player who is not connected yet. A bare id that matches more than one
   player is refused, and the matching keys are listed.
 - `ServerQueue.Reload` (or **Reload Settings**) rereads the settings from the config files, recreates the providers

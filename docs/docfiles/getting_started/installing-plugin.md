@@ -36,6 +36,12 @@ YourProject/
 
 Right click your `.uproject` → **Generate Visual Studio project files**, then build your project.
 
+## Dedicated server builds
+
+Unreal Engine builds dedicated server targets only with an engine built from source, not with the launcher version.
+Copy the plugin folder from `Engine/Plugins/Marketplace` in your launcher engine into your project's `Plugins` folder,
+then build the server target with the source engine.
+
 ## Modules
 
 | Module | Type | Contents |

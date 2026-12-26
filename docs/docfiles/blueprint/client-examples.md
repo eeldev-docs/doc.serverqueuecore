@@ -63,7 +63,8 @@ ready check.
 
 **Connect To Server** connects to a server's queue beacon without queueing. **On Welcome** tells you it is connected,
 **Ping** asks for the round trip, and **On Pong** answers with it and the server's info (players, max players, map).
-**Disconnect** closes the connection.
+**Disconnect** closes the connection. Do this while you are not in a queue: **Connect To Server** replaces the current
+queue connection.
 
 ![Connect To Server](/img/blueprints/bp-client-ping-connect.png)
 

@@ -9,20 +9,28 @@ Run `ServerQueue.Validate` and `ServerQueue.Status` on the server in a developme
 
 ## The client cannot connect
 
-1. If the startup line is missing, check **Auto Start Beacon Host** or call **Start Beacon Host**. On a listen server also enable **Run On Listen Server**.
+1. If the startup line is missing, check **Auto Start Beacon Host** or call **Start Beacon Host**. On a listen server also enable **Run On Listen Server**. `Beacon host failed to listen` in the log means the port is taken or the net driver definition is missing.
 2. On IP, try `ServerQueue.Join 127.0.0.1:15000` from a client on the same computer, using the configured beacon port. If this works locally, check the host firewall, port forwarding and hosting provider’s UDP rules.
 3. On P2P, compare the driver in the log with the [driver table](../features/listen-servers-p2p). Check both game and beacon definitions on the host and client. Use the advertised Steam or EOS address.
 4. For **Protocol Mismatch**, install the same Core version on both sides and rebuild the client and server.
+5. With an auth provider, look for `failed verification` in the server log. A refused player's connection is closed and the client gets **On Connection Lost**.
+6. For **Invalid Player Id**, the client has no player id yet: log in to the online service before **Join Queue**.
 
 ## The queue works but the player cannot enter the game
 
 - If **On Slot Ready** fires and nothing happens, check **Auto Travel On Slot Ready**. With it off, call **Travel To Server** before **Reservation Timeout** (default 30 seconds).
-- If travel starts but times out, check the game port separately from the beacon port.
+- If travel starts but times out, check the game port separately from the beacon port. The client uses the port the game server listens on, so a router or host that maps it to another number breaks the travel.
 - If login is refused, check the active map’s Game Mode and **Game Session Class**. Use **ServerQueueGameSession** or [integrate your own class](faq#can-i-keep-my-own-game-session-class). Opening the level manually can omit the reservation token.
 
 ## A player left but the next player is still waiting
 
 Check the slot counts with `ServerQueue.Status`. A departing player normally keeps their slot for 120 seconds. Retry the [one-slot demo](../getting_started/demo) with `-QueueGracePeriod=0`. Also check [reserved slots](../features/priorities#reserved-slots) and whether a [party](../features/parties) needs several slots together.
+
+## An admin joins a full server but nobody is kicked
+
+A [priority kick](../features/priority-kick) needs **Allow Priority Kick**, a trusted identity and at least **Priority
+Kick Min Priority**. The admin must queue alone and be first in line, and somebody with a lower priority must be in the
+game or in their grace period. The server log often says why, for example `No lower priority player to make room`.
 
 ## VIP or Admin is treated as Regular
 
@@ -34,7 +42,7 @@ Check that the configured provider class is included in the server build. For HT
 
 ## Find Sessions does not list the server
 
-Confirm that the server created a session and that the client’s LAN setting matches it. Null omits full LAN servers. Search before filling the server or enter its beacon address directly. See [Server browser](../features/server-browser).
+Confirm that the server created a session and that the client’s LAN setting matches it. Null omits full LAN servers. Search before filling the server or enter its beacon address directly. If **Get Session Queue Address** gives the wrong port, check that **Publish Queue To Session** is on. See [Server browser](../features/server-browser).
 
 ## Still stuck?
 

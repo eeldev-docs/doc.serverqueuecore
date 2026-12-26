@@ -88,7 +88,7 @@ queue. Then try these:
 | **Ready-made panel** | The same queue in a panel without a graph of its own. **Back to the example menu** returns |
 | **Find servers** while a LAN server has a free slot | The row shows the player count, queue length and queue address |
 | **Ping** on a server row | Connects to its queue beacon, shows the round trip, players and map, and disconnects |
-| A party | Copy the members' queue ids from their menus into **Members' queue ids** and press **Queue as leader**. Then press **Join leader's party** in each member's game, with the leader's queue id |
+| A party | Copy the members' queue ids from their menus into **Members' queue ids** and press **Queue as leader**. Then press **Join leader's party** in each member's game, with the leader's queue id. The example allows two players per party (**Max Party Size**) |
 
 The HUD in the game shows the server's queue, for example `Server: 1 waiting, 2/2 in game, free slots: 0 public,
 0 reserved`. The server log shows it too, and [`ServerQueue.Status`](../reference/console-commands) prints all of it.
@@ -118,7 +118,7 @@ On a local test server, pass `-QueueAuthProvider=` to disable the demo verifier.
 | `Providers/BP_DemoAuthProvider` | A **Blueprint Auth Provider**: refuses the ticket "bad" |
 
 The queue settings are in `Config/DefaultGame.ini` (**Project Settings → Plugins → Server Queue**): two slots, one
-reserved, no direct joins, a 10 second reconnect grace period, auto travel off (the menu travels by itself unless you untick it), priority kick for Admins, the queue on listen
+reserved, no direct joins, a 10 second reconnect grace period, auto travel off (the menu travels by itself unless you untick it), parties of up to two, priority kick for Admins, the queue on listen
 servers, the two Blueprint providers, and the File permission provider. See
 [Plugin settings](../reference/plugin-settings) for each setting.
 

@@ -22,8 +22,8 @@ creating another.
 
 ## Queue status
 
-**On Queue Status Changed** fires when the queue or the slots change, for example to publish the numbers to your own
-server list. The getters read the queue at any time: **Is Active**, **Get Queue Length** (places, a party counts once),
+**On Queue Status Changed** fires when the number of waiting or playing players changes (at most every 2 seconds), for
+example to publish the numbers to your own server list. The getters read the queue at any time: **Is Active**, **Get Queue Length** (places, a party counts once),
 **Get Num Waiting Players** (party members included), **Get Num Players In Game** and **Get Num Free Slots** for the
 public or reserved pool.
 
@@ -50,6 +50,11 @@ the player who asks for an admin action is an admin, here before **Reload Settin
 When your own backend has checked a player, **Mark Player Verified** trusts their identity, so their priority, reserved
 slots and priority kick apply. **Clear Player Verified** takes the mark away, and **Is Player Trusted** tells whether a
 player is trusted. See [Trusted identity](../features/player-verification#trusted-identity).
+
+A player's queue priority is read when they join the queue, and a slot keeps the priority it was given. A mark set at
+login, as in the graphs below, therefore counts for **Get Player Priority** while they play (for admin checks), not for
+the slot they already have. To give verified players priority in the queue, use an
+[auth provider](../features/player-verification).
 
 ![Mark Player Verified on login](/img/blueprints/bp-server-trusted-login.png)
 

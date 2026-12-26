@@ -9,7 +9,9 @@ See [Server examples](server-examples) for Blueprint graphs.
 
 ## Server Queue Subsystem
 
-Game Instance subsystem, active on the server.
+Game Instance subsystem, active on the server. Functions that take a player expect the player's queue id, `IdType:Id`
+(for example `STEAM:76561198000000001`). Get it with **Get Player Queue Id** from the player state's unique net id. Bare
+ids only work in the [console commands](../reference/console-commands).
 
 | Function / event | Description |
 |---|---|
@@ -19,13 +21,13 @@ Game Instance subsystem, active on the server.
 | **Get Num Waiting Players** | Waiting players, party members included |
 | **Get Num Players In Game** | Players in the game |
 | **Get Num Free Slots** | Free slots in the public or reserved pool |
-| **Get Player Priority** | The priority the queue has for a player: the one from **Set Player Priority**, else the last one the permission providers gave. Regular for a player it does not know. Use it to check that a player who asks for an admin action is an admin |
+| **Get Player Priority** | The priority the queue has for a player: the one from **Set Player Priority**, else the last one the permission providers gave. Regular for a player it does not know or does not trust. Use it to check that a player who asks for an admin action is an admin |
 | **Remove Player** | Removes a waiting player or cancels their unused reservation. Removing a party leader takes the party out of the queue. The removed player gets **On Join Refused** with **Removed By Admin** |
 | **Set Player Priority** | Sets a player's priority until the next reload and reorders the queue. An empty player id is ignored |
 | **Mark Player Verified** | Trusts a player's identity, for example after your own backend checked them, so their priority applies. See [Trusted identity](../features/player-verification#trusted-identity) |
 | **Clear Player Verified** | Takes the mark away again |
 | **Is Player Trusted** | Whether the player's identity is trusted: verified, marked, or **Trust Player Identity** is on |
-| **On Queue Status Changed** | The queue or the slots changed, for example to publish the numbers to your own server list |
+| **On Queue Status Changed** | The number of waiting or playing players changed (at most every 2 seconds). Gives the waiting players (party members included), the players in the game and **Total Slots** |
 
 ## Server Queue Beacon Host Subsystem
 

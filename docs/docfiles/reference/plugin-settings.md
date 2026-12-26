@@ -8,6 +8,18 @@ title: Plugin Settings
 **Project Settings → Plugins → Server Queue**, stored in `DefaultGame.ini` under
 `[/Script/ServerQueueCore.ServerQueueSettings]`. Many settings can be overridden on the server command line.
 
+## Example
+
+```ini
+[/Script/ServerQueueCore.ServerQueueSettings]
+TotalSlots=64
+ReservedSlots=4
+bAllowDirectJoin=False
+AuthProvider=/Script/ServerQueueCore.ServerQueueHttpAuthProvider
+AuthUrl=https://api.example.com/queue/auth
++PriorityList=(PlayerId="76561198000000001",Priority=VIP,Comment="Community VIP")
+```
+
 ## Slots and queue
 
 | Setting | Default | Command line | Description |
@@ -43,7 +55,7 @@ title: Plugin Settings
 | Http Secret Environment Variable | `SERVERQUEUE_HTTP_SECRET` | `-QueueHttpSecret=<secret>` | Where the secret for `{secret}` comes from when it is not on the command line |
 | Allow Priority Kick | Off | `-QueuePriorityKick` | See [Priority kick](../features/priority-kick) |
 | Priority Kick Min Priority | Admin | | |
-| Priority Kick Message | | | Sent to the kicked player |
+| Priority Kick Message | "ServerQueue: your slot was given to a player with higher priority." | | Sent to the kicked player |
 
 ## Server browser
 
@@ -65,6 +77,6 @@ title: Plugin Settings
 |---|---|---|---|
 | Auto Start Beacon Host | On | | Start the queue beacon when a server world begins play. With it off, **Start Beacon Host** starts the beacon and the queue |
 | Run On Listen Server | Off | | Also run the queue on listen servers. Dedicated servers always run it. The host's own player takes no slot. See [Listen servers and P2P](../features/listen-servers-p2p) |
-| Beacon Port | 15000 | `-BeaconPort=` | Port the beacon listens on, and the default port clients connect to |
+| Beacon Port | 15000 | `-BeaconPort=` | Port the beacon listens on, and the default port clients connect to. `-BeaconPort=` changes only the server |
 | Beacon Net Driver Definition | `BeaconNetDriver` | `-QueueBeaconDriver=` | Net driver definition the beacon uses on server and client. Point it at a P2P driver to queue without an open UDP port, see [Listen servers and P2P](../features/listen-servers-p2p) |
 | Min Ping Interval | 0.25 s | | Faster pings from one client are ignored |

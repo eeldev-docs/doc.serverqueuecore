@@ -11,6 +11,8 @@ Run these checks with the client and server builds you intend to ship. Use a sta
 
 - [ ] Match plugin versions on client and server. Check each playable map’s Game Mode and Game Session Class, including map overrides.
 - [ ] Run **Tools → Validate Server Queue Setup** and review the startup log. Confirm **Queue beacon listening** shows the expected driver and port.
+- [ ] Check that no router or host maps the game or beacon port to another number: clients travel to the port the game server listens on, and the server browser publishes the beacon's own port.
+- [ ] Check the server log for `Queue tokens are not checked`: it means your game session does not pass login options to the queue.
 - [ ] Join from outside the host network. Check both queue entry and travel into the game. For [P2P](../features/listen-servers-p2p), verify the actual drivers on both sides.
 - [ ] Check **Total Slots**, **Reserved Slots**, lending, party size and queue limit against your intended capacity. Test with both regular and privileged players.
 
@@ -25,7 +27,8 @@ Run these checks with the client and server builds you intend to ship. Use a sta
 
 - [ ] Fill the server, queue another player and release a slot. Verify that only the eligible player travels after any grace period.
 - [ ] Let a reservation expire. Confirm another waiting player receives the slot. Test reconnects both inside and outside the configured grace period.
-- [ ] Change maps with players waiting. Check their positions after reconnecting and confirm active players can return.
+- [ ] Change maps with players waiting. Check their positions after reconnecting and confirm active players can return (this needs a **Reconnect Grace Period** above 0).
+- [ ] Call **Shut Down Queue** a few seconds before the server quits, so waiting players are told.
 - [ ] Exercise the [server browser](../features/server-browser), queue UI and shutdown message on each target platform. Remove test overrides and repeat a normal join.
 
 For unexpected results, use [Troubleshooting](troubleshooting) and the [settings reference](plugin-settings).

@@ -18,8 +18,9 @@ Both get an `FServerQueuePlayerInfo`:
 | `IdType` | Online platform of the id, for example `STEAM`, `EOS` or `NULL` |
 | `AuthTicket` | The ticket the client sent. Empty unless an auth provider is set |
 
-Call the completion delegate **exactly once**, now or later. `Reload()` is called when the queue starts and on
-`ServerQueue.Reload`.
+Call the completion delegate **exactly once**, now or later, on the game thread. A permission lookup that has not
+answered after **Http Timeout** plus one second counts as failed. The queue creates the providers and calls `Reload()`
+when it starts, and again on `ServerQueue.Reload` or **Reload Settings**.
 
 ## Permission provider
 

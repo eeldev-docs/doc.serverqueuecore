@@ -38,7 +38,7 @@ working queue in a few minutes.
 | **[Reserved slots](docfiles/features/priorities#reserved-slots)** | Part of the capacity is kept for higher priorities, optionally lent out while unused. |
 | **[Priorities](docfiles/features/priorities)** | Regular, Supporter, VIP and Admin from a config list, a JSON file, an HTTP service or Blueprint. |
 | **[Player verification](docfiles/features/player-verification)** | Optionally verify players with HTTP, Blueprint or [Steam](docfiles/features/steam). Verification fails closed, and priorities only apply to trusted players. |
-| **[Priority kick](docfiles/features/priority-kick)** | Admins get in right away on a full server; the lowest priority player makes room. |
+| **[Priority kick](docfiles/features/priority-kick)** | Optional: an admin who finds the server full gets in, and the lowest priority player makes room. |
 | **[Parties](docfiles/features/parties)** | Friends hold one place in the queue and get all their slots at once. |
 | **[Map changes and reconnects](docfiles/getting_started/how-it-works#map-changes-and-reconnects)** | Players in the game come back through a grace period; waiting players keep their position. |
 | **[Server browser](docfiles/features/server-browser)** | Publishes the number of waiting players into the online session: "64/64 (+12 waiting)". |
@@ -66,6 +66,6 @@ working queue in a few minutes.
 | EOS | ✅ Supported. There is no built-in EOS verifier: send an EOS id token and check it with the [HTTP or Blueprint auth provider](docfiles/features/player-verification) |
 | Your own backend | ✅ Supported |
 
-Windows and Linux servers.
+Win64 and Linux, for both servers and clients.
 
 The current version is ServerQueueCore 1.0.0, with Server Queue Steam 0.1.0. See the [Changelog](changelog).

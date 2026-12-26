@@ -17,10 +17,17 @@ PublicDependencyModuleNames.AddRange(new string[] { "ServerQueueCore" });
 call takes the current time, so it can be driven and tested directly.
 
 - `UServerQueueSubsystem::GetCore()` returns the server's instance.
-- `OnQueueEvent` reports slot grants, expiries and queue changes.
+- `UServerQueueSubsystem::OnQueueEvent` reports `SlotReady`, `ReservationExpired`, `GraceExpired`, `QueueEntryExpired`,
+  `QueueChanged`, `PartyDisbanded` and `RemovedByAdmin`.
 - Parties go through `RequestJoinParty` and `JoinParty`.
 - `UServerQueueSubsystem::RequestJoinAsync` takes an `FServerQueueJoinRequest` with the party member keys or the
   leader key.
+- Server functions such as `RemovePlayer` and `SetPlayerPriority` take a player key, `IdType:Id`.
+  `ServerQueue::GetPlayerKey` (`ServerQueueTypes.h`) makes one from a unique net id.
+
+The server subsystem is in `Server/ServerQueueSubsystem.h`. The client subsystem,
+`UServerQueueClientSubsystem` (`Client/ServerQueueClientSubsystem.h`), has the same functions and events as in
+Blueprint.
 
 ## Your own game session
 

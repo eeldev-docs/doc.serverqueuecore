@@ -12,8 +12,11 @@ behind in the queue while the others play.
 2. Each member calls **Join Queue As Party Member** with the same address and the leader's id.
 
 The ids come from your own party or lobby system: a bare player id (for example a SteamID64), or a queue id from
-**Get Player Queue Id** on a player state's unique net id. A member may call before the leader; their client keeps
-asking until the leader's party is in the queue. See the [party example](../blueprint/client-examples#queue-as-a-party).
+**Get Player Queue Id** on a player state's unique net id. A bare id is read as an id on the caller's own platform, so
+use queue ids when players can be on different platforms.
+
+A member may call before the leader; their client keeps asking, for up to **Party Form Timeout** (60 s), until the
+leader's party is in the queue. See the [party example](../blueprint/client-examples#queue-as-a-party).
 
 From the console:
 
